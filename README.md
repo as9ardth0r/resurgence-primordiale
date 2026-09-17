@@ -1,65 +1,109 @@
-# La Résurgence Primordiale
+# The Primordial Resurgence
 
-### Manifestation d'un trou blanc sous l'action d'un moteur quantique 4D
+### Manifestation of a white hole under a 4D quantum engine
 
-**Auteur :** Joël Broutin
-**Domaine :** Physique théorique — cosmologie, dimensions supplémentaires
+**Author:** Joël Broutin
+**Field:** Theoretical physics — cosmology, extra dimensions
 
-> « Rien ne se crée, rien ne se perd, tout se transfère. »
+> "Nothing is created, nothing is lost, everything is transferred."
 
-Travail de recherche indépendant, mené avec des outils de simulation réels (PYTHIA8, CAMB) et soumis à relecture externe. Ce n'est ni un article publié ni une théorie établie : c'est un programme de recherche spéculatif qui documente aussi bien ses résultats que ses limites.
+Independent research work, carried out with real simulation tools
+(PYTHIA8, CAMB) and submitted for external review. This is neither a
+published paper nor an established theory: it's a speculative research
+program that documents its results as thoroughly as its limitations.
 
-## Le modèle en bref
+## The model in brief
 
-L'univers observable est modélisé comme une membrane 3D plongée dans un espace-temps à 4 dimensions spatiales (le *bulk*). Cinq idées portent l'ensemble :
+The observable universe is modeled as a 3D membrane embedded in a
+4-spatial-dimension spacetime (the *bulk*). Five ideas carry the whole
+framework:
 
-- **Moteur 4D** — une classe de particules natives de la 4D qui médient le transfert de masse/énergie entre la membrane 3D et le bulk, à la manière d'un photon ou d'un gluon pour leurs interactions respectives.
-- **Seuil d'activation Ec** — le couplage 3D-4D reste nul en dessous d'une densité d'énergie critique, et ne s'active qu'au cœur des effondrements gravitationnels ou des collisions ultra-énergétiques.
-- **Signature Quantique Topologique** — l'information engloutie par un trou noir n'est pas détruite : elle est encodée sous forme d'un invariant topologique (nombre de Chern-Simons) conservé à l'interface dimensionnelle, préservant l'unitarité quantique.
-- **Seuil de saturation ρmax** — le réservoir 4D a une capacité finie. Une fois saturé, le système subit une inversion de phase gravitationnelle : la gravité attractive devient répulsive.
-- **Cycle cosmologique en 5 phases** — expansion 3D → transfert 3D→4D → accumulation en 4D → inversion de phase → expulsion (la Résurgence Primordiale = trou blanc), sur un cycle éternel de l'ordre de 10¹⁰-10¹¹ ans.
+- **4D engine** — a class of particles native to 4D that mediate
+  mass/energy transfer between the 3D membrane and the bulk, the way a
+  photon or gluon mediates their respective interactions.
+- **Activation threshold Ec** — 3D-4D coupling stays at zero below a
+  critical energy density, activating only at the core of
+  gravitational collapses or ultra-high-energy collisions.
+- **Topological Quantum Signature** — information swallowed by a black
+  hole isn't destroyed: it's encoded as a topological invariant
+  (Chern-Simons number) conserved at the dimensional interface,
+  preserving quantum unitarity.
+- **Saturation threshold ρmax** — the 4D reservoir has finite capacity.
+  Once saturated, the system undergoes a gravitational phase
+  inversion: attractive gravity becomes repulsive.
+- **5-phase cosmological cycle** — 3D expansion → 3D→4D transfer → 4D
+  accumulation → phase inversion → expulsion (the Primordial
+  Resurgence = white hole), over an eternal cycle on the order of
+  10¹⁰-10¹¹ years.
 
-## Ce que le modèle propose de reformuler
+## What the model proposes to reformulate
 
-| Problème du modèle standard (ΛCDM) | Piste proposée |
+| Standard model (ΛCDM) problem | Proposed approach |
 |---|---|
-| Singularité initiale | Seuil de saturation ρmax fini |
-| Paradoxe de l'information de Hawking | Transfert 3D→4D encodé par la Signature Quantique |
-| Faible entropie initiale | Réinitialisation par le filtre de la Signature |
-| Matière noire (~27%) | Ombre gravitationnelle de masse résiduelle stockée en 4D |
-| Énergie noire (~68%) | Pression mécanique de la membrane 4D sur la 3D |
-| Problème de hiérarchie | Échelle de Planck comme seuil de couplage Ec |
+| Initial singularity | Finite saturation threshold ρmax |
+| Hawking information paradox | 3D→4D transfer encoded by the Quantum Signature |
+| Low initial entropy | Reset via the Signature's filtering |
+| Dark matter (~27%) | Gravitational shadow of residual mass stored in 4D |
+| Dark energy (~68%) | Mechanical pressure of the 4D membrane on 3D |
+| Hierarchy problem | Planck scale as the coupling threshold Ec |
 
-## Simulations réelles
+## Real simulations
 
-- **PYTHIA8.317** — génération Monte Carlo à l'ordre dominant d'un médiateur lourd invisible (Z' à 1 TeV, couplage axial-vectoriel) contre le bruit de fond pp→Z(→νν)+jet à √s = 13 TeV. Significance d'Asimov de 1,36σ à 139 fb⁻¹ (Run 2 ATLAS complet), projetée à 5σ vers ~1867 fb⁻¹ — à la portée du HL-LHC.
-- **CAMB** (code de Boltzmann utilisé par la collaboration Planck) — calcul du spectre de puissance du CMB pour un spectre primordial modifié par le mécanisme de filtrage entropique, reproduisant le déficit de puissance aux grandes échelles (l = 2-30) documenté par Planck depuis 2013.
-- **Étude de stabilité dynamique** — modélisation du cycle cosmologique comme application discrète de premier retour ; selon la nature du mécanisme de purification, le système converge soit vers un équilibre unique, soit vers une bistabilité genuine (deux destins possibles selon l'état initial).
+- **PYTHIA8.317** — leading-order Monte Carlo generation of a heavy
+  invisible mediator (1 TeV Z', axial-vector coupling) against the
+  pp→Z(→νν)+jet background at √s = 13 TeV. Asimov significance of
+  1.36σ at 139 fb⁻¹ (full ATLAS Run 2), projected to 5σ at ~1867 fb⁻¹
+  — within reach of the HL-LHC.
+- **CAMB** (the Boltzmann code used by the Planck collaboration) —
+  calculation of the CMB power spectrum for a primordial spectrum
+  modified by the entropy-filtering mechanism, reproducing the
+  large-scale power deficit (l = 2-30) documented by Planck since
+  2013.
+- **Dynamical stability study** — modeling the cosmological cycle as a
+  discrete first-return map; depending on the nature of the
+  purification mechanism, the system converges either to a single
+  equilibrium or to genuine bistability (two possible fates depending
+  on initial conditions).
 
-## Limites et tensions assumées
+## Acknowledged limits and tensions
 
-Plutôt que de les lisser, la thèse documente explicitement ses propres failles (Annexe A) :
+Rather than smoothing them over, the thesis explicitly documents its
+own flaws (Appendix A):
 
-- Incohérence dimensionnelle non résolue dans l'équation du seuil Ec — vérification symbolique en Annexe A.8.2d, corrigée depuis pas encore trouvée.
-- Circularité identifiée entre ρmax et la constante de Hubble H0 : une erreur de construction reconnue comme telle, pas un simple réglage fin à discuter (Annexe A.8.2a).
-- Contradiction interne entre l'unitarité stricte affirmée au Chapitre III et le formalisme dissipatif (équation de Lindblad) utilisé pour décrire le filtrage entropique (Annexe A.8.1).
-- Quatre tensions distinctes dans l'hypothèse unificatrice matière noire / énergie noire / cycle cosmologique, dont deux jugées sévères par l'auteur lui-même (Annexe A.7.5).
-- L'exposant n de la loi de puissance σ ∝ (E/Ec)ⁿ, prédite pour le LHC, reste un paramètre libre non dérivé de la théorie sous-jacente — donc pas encore une prédiction pleinement falsifiable.
+- Unresolved dimensional inconsistency in the Ec threshold equation —
+  symbolic check in Appendix A.8.2d, corrected but not yet found.
+- Identified circularity between ρmax and the Hubble constant H0: an
+  acknowledged construction error, not a minor fine-tuning point up
+  for discussion (Appendix A.8.2a).
+- Internal contradiction between the strict unitarity claimed in
+  Chapter III and the dissipative formalism (Lindblad equation) used
+  to describe entropic filtering (Appendix A.8.1).
+- Four distinct tensions in the unifying dark matter / dark energy /
+  cosmological cycle hypothesis, two of which the author himself
+  judges severe (Appendix A.7.5).
+- The exponent n of the power law σ ∝ (E/Ec)ⁿ, predicted for the LHC,
+  remains a free parameter not derived from the underlying theory —
+  so not yet a fully falsifiable prediction.
 
-## Retours externes intégrés
+## External feedback incorporated
 
-Relecture critique par le **Dr Ulrich Haisch** (Institut Max Planck de Physique), auteur de travaux de référence sur la sensibilité des modèles simplifiés de matière noire. Ses remarques ont conduit à revoir la structure de couplage utilisée dans la simulation LHC (passage à un couplage purement axial-vectoriel pour éviter l'exclusion par détection directe) et à intégrer les contraintes de résonance dijet manquantes.
+Critical review by **Dr. Ulrich Haisch** (Max Planck Institute for
+Physics), author of reference work on the sensitivity of simplified
+dark matter models. His comments led to revising the coupling
+structure used in the LHC simulation (switching to a purely
+axial-vector coupling to avoid exclusion by direct detection) and to
+incorporating missing dijet resonance constraints.
 
-## Contenu du dépôt
+## Repository contents
 
 ```
-paper/                   # document complet (PDF, ~77 pages)
-notes-techniques/        # scripts générant les 3 notes déposées sur Zenodo
+paper/                   # full document (PDF, ~77 pages)
+notes-techniques/        # scripts generating the 3 notes deposited on Zenodo
 simulations/
-├── pythia8/              # simulation Monte Carlo réelle (signature LHC)
-└── camb/                 # calcul du spectre CMB (déficit low-l)
-analyse/                  # vérifications dimensionnelles, marges de largeur Z/top, redshift NANOGrav
-figures/                  # scripts matplotlib de toutes les figures de la thèse
+├── pythia8/              # real Monte Carlo simulation (LHC signature)
+└── camb/                 # CMB spectrum calculation (low-l deficit)
+analyse/                  # dimensional checks, Z/top width margins, NANOGrav redshift
+figures/                  # matplotlib scripts for every figure in the thesis
 ```
 
 ## Zenodo
@@ -70,14 +114,19 @@ figures/                  # scripts matplotlib de toutes les figures de la thès
 | [A Phenomenological Match to the Planck Low-l Power Deficit from an Entropy-Filtering Mechanism](https://zenodo.org/records/21820376) | 10.5281/zenodo.21820376 |
 | [A Testable Nanohertz Gravitational-Wave Signature from a QCD-Scale Cosmological Saturation Event](https://zenodo.org/records/21809343) | 10.5281/zenodo.21809343 |
 
-Détail de chaque note : voir `notes-techniques/README.md`.
+Details on each note: see `notes-techniques/README.md`.
 
-## Note sur la provenance du code
+## Note on code provenance
 
-Les scripts de `notes-techniques/`, `simulations/`, `analyse/` et `figures/` sont fournis tels quels. Le script assemblant le document complet de 77 pages (`build_full.py`) n'est pas inclus dans cette archive — seul son résultat (le PDF dans `paper/`) est garanti fidèle.
+The scripts in `notes-techniques/`, `simulations/`, `analyse/`, and
+`figures/` are provided as-is. The script that assembles the full
+77-page document (`build_full.py`) is not included in this archive —
+only its output (the PDF in `paper/`) is guaranteed faithful.
 
-## Licence
+## License
 
-Creative Commons Attribution 4.0 International (CC BY 4.0) — cohérent avec la licence déjà appliquée aux trois notes techniques sur Zenodo. Voir `LICENSE`.
+Creative Commons Attribution 4.0 International (CC BY 4.0) —
+consistent with the license already applied to the three technical
+notes on Zenodo. See `LICENSE`.
 
 © 2026 Joël Broutin
