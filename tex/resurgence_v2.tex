@@ -1,0 +1,580 @@
+\input{preambule}
+
+\begin{document}
+\frontmatter
+\pagestyle{empty}
+
+% ------------------------------------------------------------------ Titre
+\begin{titlepage}
+\centering
+\vspace*{30mm}
+{\color{accent}\large\scshape Essai de physique théorique\par}
+\vspace{14mm}
+{\color{encre}\fontsize{38}{42}\selectfont La Résurgence\\[4pt] Primordiale\par}
+\vspace{10mm}
+{\Large\itshape Le rebond gravitationnel,\\ des trous noirs à l'origine de l'Univers\par}
+\vspace{16mm}
+{\color{or}\rule{40mm}{0.8pt}\par}
+\vspace{8mm}
+{\large Version 2 --- un programme de recherche\par}
+\vfill
+{\Large Joël Broutin\par}
+\vspace{4mm}
+{\normalsize Wimereux, décembre 2026\par}
+\vspace{14mm}
+{\small\color{encre!70}Travail indépendant, non évalué par les pairs.\\
+Version révisée de « La Résurgence Primordiale » (août 2026).\par}
+\end{titlepage}
+
+\cleardoublepage
+\pagestyle{plain}
+
+\vspace*{20mm}
+\begin{flushright}
+\itshape « Rien ne se crée, rien ne se perd, tout se transfère. »
+\end{flushright}
+
+\vspace{20mm}
+\section*{À propos de cette version}
+
+La première version de ce travail (août 2026, 77 pages) proposait un modèle cosmologique complet : des trous noirs ouverts sur une quatrième dimension spatiale, un réservoir qui se remplit, sature, puis rejette son contenu sous la forme d'un trou blanc --- la Résurgence Primordiale. Elle avait une qualité rare : elle recensait elle-même ses propres failles (équation de seuil non homogène, circularité entre la densité de saturation et la constante de Hubble, contradiction entre unitarité et dissipation).
+
+Cette deuxième version part de ces failles. Elle ne cherche plus à tout résoudre d'un coup. Elle isole le c\oe ur physique de l'intuition de départ --- \emph{l'effondrement s'arrête à une densité finie et rebondit} --- l'écrit sous une forme calculable, le confronte aux observations qui le contraignent, et range les autres idées (matière noire, énergie noire, information) dans une catégorie explicitement spéculative, avec la liste de ce qu'il faudrait démontrer pour les en faire sortir.
+
+Le résultat est plus modeste et plus solide : un \emph{programme de recherche} dont chaque étape peut être vérifiée, contestée ou réfutée.
+
+\medskip
+\noindent\textbf{Méthode et transparence.} La restructuration, la rédaction de cette version et les calculs associés ont été réalisés avec l'aide d'un assistant d'intelligence artificielle (Claude, Anthropic), à partir de la version 1 et sous la direction de l'auteur. Toutes les figures sont produites par un script public (\texttt{calculs/modele\_v2.py}) à partir d'équations explicites ; les valeurs numériques citées sont reprises de publications référencées en bibliographie.
+
+\vspace{10mm}
+\section*{Résumé}
+
+Nous reformulons la Résurgence Primordiale autour d'un postulat unique : il existe une densité d'énergie maximale $\rhos$, au-delà de laquelle la gravité devient effectivement répulsive. Écrit dans l'équation de Friedmann sous la forme $H^2 = \tfrac{8\pi G}{3}\rho\,(1-\rho/\rhos)$, ce postulat remplace la singularité initiale par un rebond, dont nous donnons la solution exacte. La même forme d'équation apparaît dans deux cadres théoriques établis : la cosmologie quantique à boucles et les « mondes-branes » à dimension supplémentaire de type temps, ce qui donne à l'intuition géométrique de la version 1 une réalisation concrète. Appliqué à l'effondrement d'une étoile, le postulat transforme le trou noir en un rebond caché derrière l'horizon, suivi d'une phase de type trou blanc, à la manière des travaux de Haggard et Rovelli. Nous montrons que les observations des étoiles à neutrons et des collisions d'ions lourds au LHC imposent $\rhos \gtrsim 4\times10^{19}\kgm$, ce qui exclut les valeurs utilisées dans la version 1 et désigne la densité de Planck comme échelle naturelle. Nous discutons les conditions d'un cycle cosmologique (recontraction, problème de l'entropie de Tolman), réévaluons les trois prédictions de la version 1 à la lumière de cette contrainte, et listons les problèmes ouverts sous forme d'un programme de travail.
+
+\vspace{6mm}
+\noindent\textbf{Abstract.} We recast the Primordial Resurgence around a single postulate: a maximal energy density $\rhos$ above which gravity becomes effectively repulsive. Written as $H^2 = \tfrac{8\pi G}{3}\rho(1-\rho/\rhos)$, it replaces the initial singularity by a bounce, for which we give the exact solution; the same equation arises in loop quantum cosmology and in braneworlds with a timelike extra dimension. Applied to stellar collapse, it turns black holes into bounces hidden behind the horizon followed by a white-hole phase. Neutron-star and heavy-ion data require $\rhos \gtrsim 4\times10^{19}$\,kg\,m$^{-3}$, ruling out the values used in version 1 and pointing to the Planck density. We discuss cyclic cosmology, revisit the three predictions of version 1, and state the open problems as a research programme.
+
+\tableofcontents
+
+\mainmatter
+\pagestyle{fancy}
+
+% =====================================================================
+\chapter{L'intuition de départ}
+% =====================================================================
+
+\section{Une idée simple}
+
+Tout part d'un refus : celui de l'infini. La relativité générale prédit qu'au centre d'un trou noir, et au commencement de l'Univers, la densité devient infinie. Les physiciens appellent cela une \emph{singularité}, et presque tous s'accordent à dire qu'elle ne décrit pas la nature : c'est l'endroit où la théorie cesse de fonctionner.
+
+La version 1 de ce travail proposait une issue : la matière qui s'effondre ne disparaît pas dans un point, elle est \emph{transférée} ailleurs --- dans une quatrième dimension spatiale --- puis restituée lorsque ce réservoir est plein. Le cycle complet comptait cinq phases :
+\begin{enumerate}[label=\arabic*.]
+  \item l'Univers 3D s'étend ;
+  \item les trous noirs transfèrent matière et énergie vers la 4D ;
+  \item le réservoir 4D accumule cette énergie ;
+  \item à saturation, la gravité s'inverse ;
+  \item le réservoir se vide brutalement dans un nouvel espace 3D : c'est la Résurgence Primordiale, un trou blanc à l'échelle cosmique.
+\end{enumerate}
+
+\section{Ce que la version 2 garde, et ce qu'elle laisse de côté}
+
+Ce récit mélange des idées de statuts très différents. Certaines sont \emph{calculables} : si la gravité devient répulsive au-delà d'une densité limite, on peut écrire l'équation et voir ce qui se passe. D'autres sont pour l'instant des \emph{images} : des « particules-moteurs » natives de la 4D, une « signature quantique topologique », une « ombre gravitationnelle » qui serait la matière noire.
+
+Cette version garde le c\oe ur calculable et le pousse aussi loin que possible. Elle conserve les images, mais les présente pour ce qu'elles sont : des pistes, chacune accompagnée de la liste des tests qu'elle devrait passer.
+
+\begin{enclair}
+La version 1 disait : « voici comment fonctionne l'Univers ». La version 2 dit : « voici une hypothèse précise, voici ce qu'elle implique, voici les observations qui pourraient la réfuter ». C'est moins spectaculaire, mais c'est ce qui permet à d'autres de s'en saisir.
+\end{enclair}
+
+\section{Plan}
+
+Le chapitre~\ref{ch:etat} situe l'idée parmi les travaux existants, car elle a des cousines sérieuses. Le chapitre~\ref{ch:postulats} énonce les postulats noir sur blanc. Le chapitre~\ref{ch:rebond} en tire la dynamique cosmologique ; le chapitre~\ref{ch:effondrement} l'applique à l'effondrement d'une étoile. Le chapitre~\ref{ch:contraintes} confronte le modèle aux observations et en déduit la valeur possible de la densité de saturation. Le chapitre~\ref{ch:cycle} examine le cycle cosmologique, le chapitre~\ref{ch:predictions} les prédictions, et le chapitre~\ref{ch:speculatif} les idées spéculatives. Le chapitre~\ref{ch:programme} conclut par un programme de travail.
+
+% =====================================================================
+\chapter{Où se situe cette idée}\label{ch:etat}
+% =====================================================================
+
+\section{Le problème des singularités}
+
+Les théorèmes de Penrose et de Hawking (1965--1970) montrent qu'en relativité générale, dès que la matière obéit à des conditions raisonnables (densité d'énergie positive, gravité attractive), un effondrement assez avancé conduit inévitablement à une singularité \cite{penrose1965,hawkingpenrose1970}. Pour l'éviter, il faut donc qu'à très haute densité l'une de ces hypothèses tombe : en pratique, que la gravité cesse d'être attractive. C'est exactement ce que proposait l'inversion de phase de la version 1.
+
+\section{Les cousines de la Résurgence Primordiale}
+
+L'idée d'un rebond n'est pas isolée. Elle a été développée, avec des outils mathématiques complets, dans au moins cinq directions. Les connaître est indispensable : elles fournissent des équations éprouvées, et un lecteur averti demandera d'emblée en quoi ce travail s'en distingue.
+
+\begin{description}[style=nextline,leftmargin=0pt,itemsep=6pt]
+\item[La cosmologie quantique à boucles (LQC).] Issue de la gravité quantique à boucles, elle prédit que le Big Bang est remplacé par un « grand rebond » lorsque la densité atteint environ $0{,}41$ fois la densité de Planck. Sa dynamique est remarquablement bien décrite par une équation de Friedmann modifiée, celle-là même qui sert de c\oe ur à cette version \cite{ashtekarsingh2011,taveras2008}.
+\item[L'univers dans un trou noir (Popławski).] Dans la théorie d'Einstein--Cartan, le spin des particules engendre une torsion de l'espace-temps qui devient répulsive à des densités extrêmes. L'effondrement d'une étoile s'arrête alors et rebondit, et l'intérieur de chaque trou noir devient un nouvel univers en expansion \cite{poplawski2010,poplawski2021}. C'est l'idée la plus proche de la Résurgence Primordiale.
+\item[Les « feux d'artifice » de trous noirs (Haggard et Rovelli).] Ils montrent qu'il existe une solution des équations d'Einstein, valable partout sauf dans une petite région, où une étoile s'effondre en trou noir puis rebondit et ressort sous forme de trou blanc \cite{haggard2015}. Le trou blanc de la version 1 a donc un cadre mathématique précis.
+\item[Les cosmologies cycliques.] Le modèle cyclique de Steinhardt et Turok, issu de la théorie des branes, fait se succéder des phases d'expansion et de contraction séparées par des rebonds \cite{steinhardt2002} ; la cosmologie cyclique conforme de Penrose enchaîne des « éons » \cite{penrose2010}.
+\item[Les mondes-branes.] Dans les modèles de Randall--Sundrum et de Dvali--Gabadadze--Porrati, notre Univers est une membrane plongée dans un espace à cinq dimensions \cite{randall1999,dgp2000}. Shtanov et Sahni ont montré que si la dimension supplémentaire est \emph{de type temps}, l'équation de Friedmann sur la brane prend exactement la forme d'une saturation, et l'Univers rebondit au lieu de s'effondrer \cite{shtanov2003}.
+\end{description}
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright}p{3.2cm}>{\raggedright}p{3.4cm}>{\raggedright\arraybackslash}X}
+\toprule
+Cadre & Origine de la répulsion & Lien avec la Résurgence Primordiale \\
+\midrule
+LQC & géométrie quantique & même équation de Friedmann ; densité de rebond $\approx0{,}41\,\rhoPl$ \\
+Einstein--Cartan & torsion due au spin & même scénario : trou noir $\rightarrow$ rebond $\rightarrow$ nouvel univers \\
+Haggard--Rovelli & effets quantiques localisés & le trou blanc comme suite du trou noir \\
+Shtanov--Sahni & dimension supplémentaire de type temps & réalisation « 4D » de la saturation \\
+Steinhardt--Turok & collision de branes & cycles successifs \\
+\bottomrule
+\end{tabularx}
+\caption{Les cadres théoriques voisins. Chacun fournit un mécanisme de répulsion à haute densité ; la Résurgence Primordiale peut s'appuyer sur leurs équations.}
+\label{tab:cousins}
+\end{table}
+
+\begin{bilan}
+La version 1 citait Randall--Sundrum, Dvali--Gabadadze--Porrati et Penrose, mais ni Popławski, ni la cosmologie quantique à boucles, ni Haggard--Rovelli, ni Shtanov--Sahni. Or ce sont précisément les travaux qui donnent un fondement mathématique à ses idées principales. Les intégrer change la nature du projet : il ne s'agit plus d'inventer un mécanisme de toutes pièces, mais d'explorer une famille de mécanismes connus et de chercher ce que l'idée de \emph{transfert dimensionnel} peut y ajouter.
+\end{bilan}
+
+% =====================================================================
+\chapter{Les postulats, écrits noir sur blanc}\label{ch:postulats}
+% =====================================================================
+
+Un modèle physique se juge d'abord à ses hypothèses. Nous les séparons en deux groupes : le \emph{noyau}, sur lequel reposent tous les calculs de ce document, et les \emph{extensions}, qui restent spéculatives.
+
+\section{Le noyau}
+
+\begin{postulat}{Postulat 1 --- Saturation}
+Il existe une densité d'énergie maximale $\rhos$. À l'approche de cette densité, la gravité perd son caractère attractif ; à $\rho=\rhos$, l'expansion ou la contraction s'arrête et la dynamique rebondit. Loin de $\rhos$, on retrouve exactement la relativité générale.
+\end{postulat}
+
+\begin{postulat}{Postulat 2 --- Universalité}
+La densité $\rhos$ est la même partout : au c\oe ur d'une étoile qui s'effondre, dans l'Univers primordial, et dans toute collision de particules.
+\end{postulat}
+
+Le postulat 2 est le plus risqué, et c'est voulu : c'est lui qui rend le modèle \emph{testable}. Un seuil qui s'appliquerait différemment selon les circonstances pourrait toujours être ajusté pour échapper aux observations.
+
+\section{Les extensions}
+
+\begin{postulat}{Extension A --- Origine dimensionnelle}
+La répulsion à haute densité est l'effet, sur notre espace à trois dimensions, d'une dimension supplémentaire (le \emph{bulk} de la version 1).
+\end{postulat}
+
+\begin{postulat}{Extension B --- Cyclicité}
+L'Univers observable est issu d'un rebond, et connaîtra lui-même une recontraction suivie d'un nouveau rebond.
+\end{postulat}
+
+\begin{postulat}{Extension C --- Conservation de l'information}
+L'information contenue dans la matière qui s'effondre n'est pas détruite : elle traverse le rebond.
+\end{postulat}
+
+L'extension A trouve un début de réalisation dans les mondes-branes de Shtanov et Sahni (section~\ref{sec:brane}). L'extension B exige une condition supplémentaire, la recontraction, que nous discutons au chapitre~\ref{ch:cycle}. L'extension C est un problème ouvert majeur (chapitre~\ref{ch:speculatif}).
+
+\begin{bilan}
+La version 1 introduisait plusieurs objets sans équations qui les relient : les particules-moteurs 4D, le seuil d'activation $E_c$, le seuil de saturation $\rho_{\max}$, la signature topologique, l'inversion de phase. La version 2 les remplace par \emph{un seul paramètre}, $\rhos$. Le seuil d'activation et le seuil de saturation de la version 1 deviennent une seule et même densité, ce qui supprime au passage l'incohérence entre leurs ordres de grandeur ($E_c$ correspondait à environ $10^{18}\kgm$, $\rho_{\max}$ à environ $10^{-26}\kgm$, soit 44 ordres de grandeur d'écart).
+\end{bilan}
+
+% =====================================================================
+\chapter{Le c\oe ur du modèle : un Univers qui rebondit}\label{ch:rebond}
+% =====================================================================
+
+\section{L'équation de Friedmann avec saturation}
+
+En relativité générale, l'expansion d'un Univers homogène est gouvernée par l'équation de Friedmann, qui relie le taux d'expansion $H=\dot a/a$ (où $a$ est le facteur d'échelle, la « taille » relative de l'Univers) à la densité d'énergie $\rho$ :
+\begin{equation}
+H^2 = \frac{8\pi G}{3}\,\rho - \frac{k c^2}{a^2},
+\end{equation}
+où $k$ vaut $0$, $+1$ ou $-1$ selon que l'espace est plat, fermé ou ouvert. Le postulat 1 se traduit par la forme modifiée la plus simple :
+\begin{equation}\label{eq:friedmann}
+\boxed{\;H^2 = \frac{8\pi G}{3}\,\rho\left(1-\frac{\rho}{\rhos}\right) - \frac{k c^2}{a^2}\;}
+\end{equation}
+Lorsque $\rho \ll \rhos$, le facteur entre parenthèses vaut $1$ et l'on retrouve la relativité générale. Lorsque $\rho \to \rhos$, le membre de droite s'annule (pour $k=0$) : l'expansion s'arrête.
+
+La conservation de l'énergie n'est pas modifiée :
+\begin{equation}\label{eq:continuite}
+\dot\rho + 3H\left(\rho + \frac{p}{c^2}\right) = 0,
+\end{equation}
+ce qui donne, pour un fluide d'équation d'état $p = w\rho c^2$ (avec $w=1/3$ pour le rayonnement et $w=0$ pour la matière froide), $\rho \propto a^{-3(1+w)}$. En dérivant \eqref{eq:friedmann} et en utilisant \eqref{eq:continuite}, on obtient l'équation d'accélération :
+\begin{equation}\label{eq:raychaudhuri}
+\dot H = -4\pi G\left(\rho+\frac{p}{c^2}\right)\left(1-\frac{2\rho}{\rhos}\right) + \frac{kc^2}{a^2}.
+\end{equation}
+
+\begin{enclair}
+Le terme $\rho/\rhos$ agit comme un frein qui ne se fait sentir qu'à des densités extrêmes. Tant que l'Univers est « dilué », rien ne change. Quand il devient aussi dense que $\rhos$, le frein l'emporte sur l'attraction et l'Univers repart dans l'autre sens.
+\end{enclair}
+
+\section{Solution exacte du rebond}
+
+Pour un Univers plat ($k=0$) rempli d'un seul fluide, l'équation \eqref{eq:friedmann} s'intègre exactement. En posant $u=(a/a_b)^{3(1+w)}$, où $a_b$ est la taille au rebond, on trouve (annexe~\ref{an:derivations}) :
+\begin{equation}\label{eq:solution}
+a(t) = a_b\left[1 + 6\pi G\rhos\,(1+w)^2\, t^2\right]^{\frac{1}{3(1+w)}}, \qquad \rho(t) = \frac{\rhos}{1 + 6\pi G\rhos(1+w)^2 t^2}.
+\end{equation}
+Le facteur d'échelle ne s'annule jamais : il atteint son minimum $a_b$ à $t=0$, instant où la densité vaut exactement $\rhos$ (figure~\ref{fig:rebond}). Loin du rebond ($|t|$ grand), on retrouve la loi habituelle $a\propto t^{2/(3(1+w))}$ de la relativité générale. La durée caractéristique du rebond est
+\begin{equation}
+t_s = \frac{1}{\sqrt{6\pi G\rhos}},
+\end{equation}
+soit environ $2\times10^{-44}$\,s si $\rhos$ vaut $0{,}41$ fois la densité de Planck.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig1_rebond}
+\caption{Solution exacte \eqref{eq:solution} pour un Univers rempli de rayonnement. À gauche : le facteur d'échelle passe par un minimum au lieu de s'annuler (en pointillés, la relativité générale, qui aboutit à une singularité). À droite : la densité plafonne à $\rhos$.}
+\label{fig:rebond}
+\end{figure}
+
+\section{Une phase de « super-inflation »}
+
+L'équation \eqref{eq:raychaudhuri} réserve une surprise. Tant que $\rho > \rhos/2$, le dernier facteur change de signe et $\dot H$ devient positif : l'expansion \emph{s'accélère} juste après le rebond, sans aucun champ d'inflation (figure~\ref{fig:dynamique}). Cette phase est bien connue en cosmologie quantique à boucles \cite{ashtekarsingh2011}. Elle est brève, de l'ordre de $t_s$, et ne remplace pas à elle seule l'inflation, mais elle laisse une empreinte sur les plus grandes échelles du ciel (chapitre~\ref{ch:predictions}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.78\linewidth]{fig2_dynamique}
+\caption{Taux d'expansion $H$ et son évolution $\dot H$ autour du rebond. Dans la zone colorée ($\rho>\rhos/2$), l'expansion s'accélère : c'est la super-inflation.}
+\label{fig:dynamique}
+\end{figure}
+
+\section{Une réalisation « 4D » : les branes de Shtanov et Sahni}\label{sec:brane}
+
+L'équation \eqref{eq:friedmann} n'est pas qu'une hypothèse commode. Dans le modèle de Randall--Sundrum, où notre Univers est une brane plongée dans un espace à cinq dimensions, l'équation de Friedmann sur la brane contient un terme supplémentaire en $\rho^2$ :
+\begin{equation}
+H^2 = \frac{8\pi G}{3}\,\rho\left(1+\frac{\rho}{2\sigma}\right) + \frac{\mathcal{C}}{a^4},
+\end{equation}
+où $\sigma$ est la tension de la brane et $\mathcal{C}/a^4$ un terme hérité de la géométrie du volume à cinq dimensions. Avec une dimension supplémentaire ordinaire (de type espace), le terme en $\rho^2$ \emph{accélère} l'expansion et ne supprime pas la singularité. Shtanov et Sahni ont montré que si la dimension supplémentaire est \emph{de type temps}, le signe s'inverse \cite{shtanov2003} :
+\begin{equation}
+H^2 = \frac{8\pi G}{3}\,\rho\left(1-\frac{\rho}{2|\sigma|}\right) + \frac{\mathcal{C}}{a^4},
+\end{equation}
+ce qui est exactement l'équation \eqref{eq:friedmann} avec $\rhos = 2|\sigma|$ (au terme $\mathcal{C}/a^4$ près, discuté au chapitre~\ref{ch:speculatif}).
+
+\begin{enclair}
+C'est un résultat important pour la Résurgence Primordiale : l'idée qu'une dimension supplémentaire empêche l'effondrement total \emph{fonctionne} dans un modèle mathématique publié. Elle a un prix : la dimension supplémentaire doit être de type « temps » et non « espace », ce qui pose ses propres difficultés théoriques (stabilité, causalité). Mais l'extension A du chapitre~\ref{ch:postulats} n'est plus une simple image.
+\end{enclair}
+
+% =====================================================================
+\chapter{L'effondrement : du trou noir au trou blanc}\label{ch:effondrement}
+% =====================================================================
+
+\section{Le modèle d'Oppenheimer et Snyder}
+
+Le modèle le plus simple d'effondrement gravitationnel, dû à Oppenheimer et Snyder (1939), décrit une boule de matière sans pression. Son intérieur se comporte exactement comme un petit Univers fermé qui se contracte. On peut donc lui appliquer l'équation \eqref{eq:friedmann} telle quelle. Pour une étoile de masse $M$ et de rayon $R$, partie du repos au rayon $R_0$ :
+\begin{equation}\label{eq:os}
+\dot R^2 = \frac{2GM}{R}\left(1-\frac{\rho}{\rhos}\right) - \frac{2GM}{R_0}, \qquad \rho = \frac{3M}{4\pi R^3}.
+\end{equation}
+En relativité générale ($\rhos\to\infty$), le rayon atteint zéro en un temps fini : c'est la singularité. Avec la saturation, l'effondrement s'arrête au \emph{rayon de rebond}
+\begin{equation}\label{eq:rb}
+R_b \simeq \left(\frac{3M}{4\pi\rhos}\right)^{1/3},
+\end{equation}
+puis la matière repart vers l'extérieur (figure~\ref{fig:trajectoire}).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{fig5_trajectoire}
+\caption{Rayon de la surface d'une étoile en effondrement, en fonction de son temps propre, obtenu en intégrant numériquement l'équation \eqref{eq:os}. La valeur de $\rhos$ est choisie ici pour rendre le rebond visible ($R_b=0{,}25\,r_s$) ; pour une densité de saturation réaliste, le rebond a lieu à une échelle microscopique (tableau~\ref{tab:rb}).}
+\label{fig:trajectoire}
+\end{figure}
+
+\section{Un rebond caché derrière l'horizon}
+
+Le rebond n'est observable de l'extérieur que s'il a lieu \emph{avant} que l'étoile ne franchisse son horizon, de rayon $r_s = 2GM/c^2$. En égalant $R_b$ et $r_s$, on obtient une masse critique :
+\begin{equation}\label{eq:mstar}
+M_\ast = \sqrt{\frac{3c^6}{32\pi G^3\rhos}}.
+\end{equation}
+Au-dessus de $M_\ast$, le rebond se produit à l'abri de l'horizon : vu de l'extérieur, l'objet est un trou noir ordinaire. Le tableau~\ref{tab:rb} donne quelques valeurs pour deux choix de $\rhos$.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+Objet & $r_s$ & $R_b$ ($\rhos = 4\times10^{19}\kgm$) & $R_b$ ($\rhos = 0{,}41\,\rhoPl$) \\
+\midrule
+Trou noir stellaire, $10\,\Msol$ & 30\,km & 5\,km & $1\times10^{-22}$\,m \\
+Trou noir de $10^6\,\Msol$ & $3\times10^6$\,km & 230\,km & $6\times10^{-21}$\,m \\
+M87*, $6{,}5\times10^9\,\Msol$ & $1{,}9\times10^{10}$\,km & 4\,300\,km & $1\times10^{-19}$\,m \\
+\midrule
+Masse critique $M_\ast$ & --- & $0{,}68\,\Msol$ & $3\times10^{-39}\,\Msol$ ($\approx 6\,\mu$g) \\
+\bottomrule
+\end{tabular}
+\caption{Rayon de rebond \eqref{eq:rb} comparé au rayon de l'horizon. Dans tous les cas astrophysiques, le rebond est caché derrière l'horizon : le modèle ne modifie pas ce que voient les télescopes et les détecteurs d'ondes gravitationnelles.}
+\label{tab:rb}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.84\linewidth]{fig4_effondrement}
+\caption{Rayon de l'horizon (trait plein) et rayon de rebond (tirets) en fonction de la masse. À droite du point de croisement $M_\ast$ (pointillés verticaux), le rebond est caché par l'horizon.}
+\label{fig:effondrement}
+\end{figure}
+
+\section{Et ensuite ? La phase « trou blanc »}
+
+Une fois le rebond passé, la matière se ré-étend. Mais elle est à l'intérieur de l'horizon, qu'elle ne peut pas franchir vers l'extérieur dans la géométrie d'un trou noir. Deux issues sont étudiées dans la littérature.
+\begin{itemize}
+  \item \textbf{Le tunnel vers un trou blanc} (Haggard et Rovelli \cite{haggard2015}). La géométrie elle-même bascule d'un trou noir vers un trou blanc, qui laisse ressortir la matière. Vu de l'extérieur, le processus est extrêmement lent à cause de la dilatation du temps : les estimations vont de durées proportionnelles à $M^2$ (en unités de Planck) à des durées bien supérieures à l'âge de l'Univers pour les trous noirs stellaires. Ces trous blancs sont par ailleurs soupçonnés d'instabilité \cite{delorenzo2016}.
+  \item \textbf{Le bébé-univers} (Popławski \cite{poplawski2021}). La matière rebondit dans une nouvelle région d'espace-temps, causalement séparée de la nôtre : l'intérieur du trou noir devient un Univers en expansion.
+\end{itemize}
+
+\begin{enclair}
+Dans la version 1, la matière était « aspirée » vers un réservoir 4D. Dans la version 2, elle rebondit. La deuxième image est plus économique : elle n'exige ni particules nouvelles ni réservoir, seulement le postulat de saturation. L'idée de transfert survit sous la forme du bébé-univers : ce qui rebondit à l'intérieur d'un trou noir peut devenir un autre Univers --- peut-être le nôtre.
+\end{enclair}
+
+\begin{bilan}
+La version 1 situait le seuil d'activation à la densité de formation d'un trou noir, autour de $10^{18}\kgm$ (éq.~2.3--2.5), et en déduisait une masse critique égale à la limite de Tolman--Oppenheimer--Volkoff ($\approx3\,\Msol$). La masse critique $M_\ast$ de l'équation \eqref{eq:mstar} remplace ce raisonnement : elle découle de $\rhos$ au lieu d'être posée, et le chapitre suivant montre que la densité de $10^{18}\kgm$ est exclue.
+\end{bilan}
+
+% =====================================================================
+\chapter{Ce que les observations imposent}\label{ch:contraintes}
+% =====================================================================
+
+Le postulat d'universalité a une conséquence immédiate : \emph{aucun} système physique observé sans rebond ni anomalie ne peut avoir atteint $\rhos$. Il suffit donc de trouver les densités les plus élevées jamais mesurées.
+
+\section{Les étoiles à neutrons}
+
+Les étoiles à neutrons sont les objets stables les plus denses connus. Selon l'équation d'état de la matière nucléaire, la densité au centre des plus massives atteint $1{,}25$ à $2\times10^{18}\kgm$ \cite{astashenok2015}. Ces étoiles sont observées pendant des milliards d'années (pulsars), leurs masses et leurs rayons sont mesurés, et leurs fusions ont été observées en ondes gravitationnelles. Aucune trace d'une gravité répulsive. D'où :
+\begin{equation}
+\rhos > 2\times10^{18}\kgm.
+\end{equation}
+
+\section{Les collisions d'ions lourds au LHC}
+
+Lors des collisions plomb--plomb au LHC, l'expérience ALICE crée un plasma de quarks et de gluons. La densité d'énergie initiale, estimée par la méthode de Bjorken, atteint $12{,}3\pm1{,}0$\,GeV/fm$^3$ en moyenne dans les collisions les plus centrales, et au moins $21{,}5\pm1{,}7$\,GeV/fm$^3$ dans la région centrale \cite{alice2016} --- soit $3{,}8\times10^{19}\kgm$. Ces collisions se comptent par milliards, et le bilan d'énergie y est compris sans énergie manquante anormale. D'où, si $\rhos$ s'applique à toute forme d'énergie :
+\begin{equation}\label{eq:borne}
+\boxed{\;\rhos \gtrsim 4\times10^{19}\kgm.\;}
+\end{equation}
+Une réserve doit être notée : cette densité n'existe que pendant environ $10^{-23}$\,s dans un volume de quelques fm$^3$. Un mécanisme de saturation qui exigerait une durée ou un volume minimal pourrait y échapper --- mais il faudrait alors le préciser, ce qui reviendrait à ajouter un paramètre.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig3_densites}
+\caption{Échelle des densités, de la densité moyenne actuelle de l'Univers à la densité de Planck. La zone colorée est exclue pour $\rhos$ par les étoiles à neutrons et les collisions d'ions lourds. La valeur de $\rho_{\max}$ utilisée dans la version 1 (en rouge) se situe 44 ordres de grandeur en dessous de la densité d'une étoile à neutrons.}
+\label{fig:densites}
+\end{figure}
+
+\section{L'échelle naturelle : la densité de Planck}
+
+Entre $4\times10^{19}\kgm$ et l'infini, une valeur se distingue. Avec les trois constantes fondamentales $\hbar$, $c$ et $G$, on ne peut former qu'une seule densité :
+\begin{equation}\label{eq:planck}
+\rhoPl = \frac{c^5}{\hbar G^2} \approx 5{,}2\times10^{96}\kgm.
+\end{equation}
+C'est la densité à laquelle les effets quantiques de la gravité deviennent inévitables, et c'est l'ordre de grandeur que trouve la cosmologie quantique à boucles ($0{,}41\,\rhoPl$). C'est aussi, sans doute, ce que la version 1 cherchait à écrire : son équation 2.3, $E_c = \hbar c^5/(G^2 M_{\rm crit})$, n'était pas homogène à une énergie (annexe~\ref{an:dimensions}). La seule grandeur homogène à une densité que l'on puisse former avec les mêmes constantes, sans la masse critique, est \eqref{eq:planck} --- à ceci près que $\hbar$ y passe au dénominateur.
+
+\begin{enclair}
+Les observations font le tri : le seuil ne peut pas être à la densité d'une étoile à neutrons, sinon les étoiles à neutrons rebondiraient. Il doit être au moins aussi haut que les densités produites au LHC, soit vingt fois celle d'une étoile à neutrons. La densité de Planck est le candidat naturel. Conséquence importante : à cette densité, le modèle ne prédit \emph{rien} de visible dans les accélérateurs. C'est une perte pour la testabilité au LHC, mais c'est cohérent avec le fait que rien d'anormal n'y a été vu.
+\end{enclair}
+
+\section{Autres contraintes}
+
+\begin{itemize}
+  \item \textbf{Ondes gravitationnelles.} Pour tous les trous noirs observés par LIGO, Virgo et KAGRA, le rebond a lieu loin à l'intérieur de l'horizon (tableau~\ref{tab:rb}) ; les signaux de fusion et de « ringdown » sont ceux de la relativité générale, comme observé.
+  \item \textbf{Ombre des trous noirs.} Même conclusion pour les images de M87* et Sgr~A* par l'Event Horizon Telescope.
+  \item \textbf{Nucléosynthèse primordiale.} Si $\rhos\gg$ la densité de l'Univers à l'époque de la nucléosynthèse ($\sim$\,1 minute après le rebond), la saturation n'a aucun effet sur la formation des éléments légers.
+\end{itemize}
+
+% =====================================================================
+\chapter{Le cycle cosmologique}\label{ch:cycle}
+% =====================================================================
+
+\section{Il faut une recontraction}
+
+Le rebond explique comment l'Univers a pu naître d'une contraction. Pour qu'il y ait un \emph{cycle}, il faut en plus que l'expansion actuelle s'arrête un jour et laisse place à une contraction. Or, dans le modèle cosmologique standard, l'énergie noire se comporte comme une constante cosmologique ($w=-1$) : l'expansion s'accélère pour toujours, et il n'y a jamais de recontraction.
+
+Deux portes restent ouvertes :
+\begin{enumerate}
+  \item \textbf{Un Univers fermé} ($k=+1$) sans énergie noire dominante, qui finit par se recontracter sous sa propre gravité. Les mesures actuelles indiquent un Univers spatialement plat à mieux que 1\,\%, ce qui laisse peu de place à cette option.
+  \item \textbf{Une énergie noire qui faiblit}, puis devient négative. C'est ici qu'un résultat récent est intéressant : en 2025, les mesures d'oscillations acoustiques baryoniques de DESI, combinées au fond diffus cosmologique, montrent une préférence de $3{,}1\,\sigma$ pour une énergie noire variable, avec $w_0>-1$ et $w_a<0$, c'est-à-dire une énergie noire qui s'affaiblit aujourd'hui \cite{desi2025}. Cette préférence dépend toutefois des échantillons de supernovae utilisés, et une analyse critique la fait disparaître en retirant les supernovae proches d'un catalogue \cite{capozziello2025}.
+\end{enumerate}
+
+\begin{enclair}
+Si l'énergie noire est vraiment une constante, l'Univers ne se recontractera jamais, et le cycle de la version 1 est impossible. Si elle faiblit, comme le suggèrent (prudemment) les données de DESI, la porte s'entrouvre. C'est une prédiction claire pour les prochaines années : le cycle exige une énergie noire qui varie.
+\end{enclair}
+
+\section{Le problème de l'entropie de Tolman}
+
+Même avec une recontraction, un vieux problème identifié par Tolman dans les années 1930 se pose. Chaque cycle produit de l'entropie (étoiles qui brillent, trous noirs qui se forment), et cette entropie ne disparaît pas au rebond. Le rayonnement accumulé rend chaque cycle plus grand et plus long que le précédent. La figure~\ref{fig:cycles} l'illustre avec l'équation \eqref{eq:friedmann} pour un Univers fermé rempli de rayonnement : sans production d'entropie, les cycles se répètent à l'identique ; avec une production d'entropie à chaque rebond, ils grandissent. En remontant le temps, les cycles deviennent de plus en plus petits : le modèle ne peut pas être éternel dans le passé sans mécanisme de remise à zéro.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig6_cycles}
+\caption{Cycles d'un Univers fermé avec saturation, obtenus à partir de l'équation \eqref{eq:friedmann}. En jaune, l'entropie (donc la quantité de rayonnement) augmente de 60\,\% à chaque rebond : les cycles s'allongent. C'est le problème de Tolman.}
+\label{fig:cycles}
+\end{figure}
+
+\begin{ouvert}
+La version 1 proposait que la « signature quantique » filtre et remette à zéro l'entropie à chaque cycle, en s'appuyant sur une équation de Lindblad. Or une équation de Lindblad décrit une évolution \emph{dissipative}, qui détruit de l'information, ce qui contredit la conservation de l'information affirmée par ailleurs (contradiction relevée par la version 1 elle-même, annexe A.8.1). Il faut choisir : soit l'information est conservée et l'entropie s'accumule (cycles croissants, comme chez Popławski \cite{poplawski2021}), soit un mécanisme dissipatif la remet à zéro, et l'extension C tombe. La cosmologie cyclique conforme de Penrose propose une troisième voie, en faisant disparaître la notion d'échelle à la fin de chaque éon \cite{penrose2010}.
+\end{ouvert}
+
+% =====================================================================
+\chapter{Ce que le modèle prédit}\label{ch:predictions}
+% =====================================================================
+
+\section{Les trois prédictions de la version 1, réévaluées}
+
+La version 1 avait isolé trois prédictions, déposées sous forme de notes techniques sur Zenodo. La contrainte \eqref{eq:borne} et la reformulation du chapitre~\ref{ch:postulats} changent leur statut.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright}p{3.1cm}>{\raggedright}p{4.3cm}>{\raggedright\arraybackslash}X}
+\toprule
+Prédiction v1 & Ce qu'elle affirmait & Statut dans la version 2 \\
+\midrule
+Énergie manquante au LHC & un médiateur invisible de 1\,TeV (simulation PYTHIA8), observable au HL-LHC & \textbf{Découplée du modèle.} Avec $\rhos\gtrsim4\times10^{19}\kgm$, le LHC n'atteint pas le seuil. La note reste une étude valable d'un modèle simplifié de matière noire, mais elle ne teste plus la Résurgence Primordiale. \\
+Déficit de puissance du CMB aux grandes échelles & suppression du spectre primordial ajustée sur l'anomalie de Planck (CAMB) & \textbf{Compatible, à refaire.} Les modèles à rebond prédisent génériquement une telle suppression \cite{ashtekar2020}. Il faut la \emph{calculer} à partir de l'équation \eqref{eq:friedmann} au lieu de l'ajuster. \\
+Ondes gravitationnelles nanohertz & une saturation cosmique à l'échelle de la transition QCD, reproduisant le signal de NANOGrav & \textbf{En tension.} La transition QCD a lieu vers $9\times10^{17}\kgm$, en dessous de la densité des étoiles à neutrons : une saturation à cette densité est exclue par le postulat d'universalité. \\
+\bottomrule
+\end{tabularx}
+\caption{Les prédictions de la version 1 face à la reformulation.}
+\label{tab:predictions}
+\end{table}
+
+\section{Ce qu'un rebond laisse dans le ciel}
+
+La signature la plus prometteuse d'un rebond se trouve dans les plus grandes structures du ciel : le fond diffus cosmologique. Dans les modèles où le rebond précède une courte phase d'inflation, les fluctuations dont la longueur d'onde dépassait la taille de l'Univers au moment du rebond sont \emph{atténuées}. Cela se traduit par :
+\begin{itemize}
+  \item un déficit de puissance aux grands angles ($\ell \lesssim 30$), qui correspond à une anomalie effectivement observée par Planck à environ $3\,\sigma$ \cite{ashtekar2020} ;
+  \item une suppression correspondante dans les modes B de polarisation aux grandes échelles, que les expériences des prochaines années, comme le satellite LiteBIRD, chercheront à mesurer.
+\end{itemize}
+La note CMB de la version 1 reproduisait le premier point en \emph{choisissant} l'échelle de coupure. La version 2 propose de la \emph{déduire} : l'échelle de suppression dépend de la densité au rebond et du nombre d'« e-folds » d'expansion qui ont suivi. C'est le premier calcul du programme de travail (chapitre~\ref{ch:programme}).
+
+\section{Ce que le modèle ne prédit pas}
+
+Il faut le dire avec la même clarté : si $\rhos$ est proche de la densité de Planck, le modèle ne prédit aucun effet dans les accélérateurs, aucune modification des trous noirs observés, aucune déviation de la gravité à l'échelle du système solaire. Ses seules fenêtres d'observation sont l'Univers primordial (fond diffus, ondes gravitationnelles primordiales) et, à très long terme, l'évolution de l'énergie noire.
+
+% =====================================================================
+\chapter{Pistes spéculatives}\label{ch:speculatif}
+% =====================================================================
+
+Les idées de ce chapitre faisaient partie du c\oe ur de la version 1. Elles sont ici présentées comme des pistes, chacune suivie des tests qu'elle devrait passer.
+
+\section{La matière noire comme « ombre » de la quatrième dimension}
+
+\paragraph{L'idée.} La matière noire serait l'effet gravitationnel, sur notre espace, d'une masse stockée dans la dimension supplémentaire.
+
+\paragraph{Un indice intéressant.} Dans les modèles de branes, il existe bel et bien une « ombre » de la géométrie à cinq dimensions sur notre Univers : c'est le terme $\mathcal{C}/a^4$ de la section~\ref{sec:brane}, appelé \emph{rayonnement sombre}. Mais il décroît comme $a^{-4}$, à la manière du rayonnement, et non comme $a^{-3}$, à la manière de la matière. Il ne peut donc pas jouer le rôle de la matière noire ; il est d'ailleurs contraint par la nucléosynthèse et par le nombre effectif d'espèces de neutrinos mesuré par Planck.
+
+\paragraph{Les tests à passer.}
+\begin{enumerate}
+  \item \textbf{Le bilan de masse.} La matière noire représente $\Omega_{\rm DM}\approx0{,}26$ de la densité critique. Toutes les étoiles de l'Univers réunies ne représentent que $\Omega_\star\approx0{,}0027$ \cite{fukugita2004}, soit environ \emph{cent fois moins}, et les trous noirs une fraction de ces étoiles. Même si chaque étoile finissait en trou noir et transférait toute sa masse, un seul cycle ne suffirait pas. Il faudrait une accumulation sur des dizaines de cycles au moins, et expliquer pourquoi cette masse se répartit dans des halos autour des galaxies.
+  \item \textbf{L'amas du Boulet.} Dans cet amas en collision, la matière noire suit les galaxies et traverse le choc sans frottement, alors que le gaz est freiné. Une « ombre » doit reproduire cette séparation.
+  \item \textbf{Les pics acoustiques du fond diffus.} Leur hauteur relative exige que la matière noire se comporte comme de la matière sans pression dès 380\,000 ans après le Big Bang. C'est là qu'échouent la plupart des alternatives à la matière noire.
+\end{enumerate}
+
+\section{L'énergie noire comme pression de membrane}
+
+\paragraph{L'idée.} L'énergie noire serait la pression exercée par la dimension supplémentaire sur notre espace.
+
+\paragraph{Les tests à passer.} Toute explication de l'énergie noire doit désormais produire une équation d'état $w(z)$ et la confronter aux mesures de DESI. Si l'énergie noire faiblit réellement, un mécanisme de membrane devrait expliquer pourquoi, et à quel rythme. C'est aussi l'ingrédient qui rendrait possible le cycle du chapitre~\ref{ch:cycle} : les deux questions sont liées.
+
+\section{L'information et la « signature quantique »}
+
+\paragraph{L'idée.} L'information engloutie par un trou noir serait conservée sous la forme d'un invariant topologique (un nombre de Chern--Simons).
+
+\paragraph{Ce qui manque.} Pour qu'un invariant topologique encode l'information, il faut préciser de quel champ il est l'invariant, comment l'état quantique de la matière s'y inscrit, et comment il est relu après le rebond. Dans le scénario de Haggard--Rovelli, l'information n'a pas besoin d'être encodée : elle ressort simplement avec la matière lors de la phase trou blanc. C'est la piste la plus économique, et la plus compatible avec l'extension C.
+
+\begin{ouvert}
+Ces trois pistes partagent un défaut : elles ne sont pas encore reliées à l'équation \eqref{eq:friedmann}. Tant qu'aucune équation ne les relie au paramètre $\rhos$, elles ne peuvent ni être confirmées ni être réfutées. C'est pourquoi elles ne figurent pas dans le noyau du modèle.
+\end{ouvert}
+
+% =====================================================================
+\chapter{Programme de travail}\label{ch:programme}
+% =====================================================================
+
+Voici, par ordre de priorité, les étapes qui permettraient de faire progresser la Résurgence Primordiale. Chacune produit un résultat vérifiable, qu'il soit favorable ou non.
+
+\begin{enumerate}[label=\textbf{Étape \arabic*.},leftmargin=*,itemsep=6pt]
+  \item \textbf{Calculer le spectre primordial} des fluctuations à travers le rebond décrit par l'équation \eqref{eq:friedmann}, puis le spectre du fond diffus avec CAMB, sans paramètre ajusté. Comparer au déficit de Planck et prédire la suppression des modes B. \emph{Outils : équation de Mukhanov--Sasaki, CAMB.}
+  \item \textbf{Choisir un cadre théorique} pour l'origine de la saturation : cosmologie quantique à boucles, torsion d'Einstein--Cartan, ou branes de Shtanov--Sahni. Le troisième est le plus fidèle à l'intuition « 4D » de départ ; il faut en étudier la stabilité.
+  \item \textbf{Modéliser le rebond d'une étoile} au-delà de la boule de poussière : avec pression, en rotation, et raccorder l'intérieur à une géométrie extérieure de type Haggard--Rovelli. Estimer la durée de la phase trou noir vue de l'extérieur.
+  \item \textbf{Trancher sur l'information} : conservation (avec cycles croissants) ou remise à zéro (avec perte d'information), et en tirer les conséquences pour le cycle.
+  \item \textbf{Relier énergie noire et recontraction} : construire un modèle d'énergie noire variable compatible avec DESI qui conduise à une recontraction, et calculer la durée du cycle.
+  \item \textbf{Faire le bilan de masse} de la piste « matière noire » sur plusieurs cycles, avant toute autre étude.
+\end{enumerate}
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+La Résurgence Primordiale est née d'une intuition : l'Univers ne commence pas dans un point infini, il rebondit, et ce qui tombe dans un trou noir n'est pas perdu. Cette version montre que l'intuition se laisse écrire sous une forme précise --- une seule équation, un seul paramètre --- et qu'elle rejoint ainsi plusieurs programmes de recherche actifs : la cosmologie quantique à boucles, l'univers dans un trou noir de Popławski, les trous blancs de Haggard et Rovelli, les branes de Shtanov et Sahni.
+
+Elle montre aussi ce que les observations imposent : la densité de saturation dépasse celle des collisions d'ions lourds du LHC --- vingt fois la densité d'une étoile à neutrons --- et elle est vraisemblablement proche de la densité de Planck. Cette contrainte coûte au modèle ses prédictions au LHC et sa signature nanohertz, mais elle lui donne une cohérence qu'il n'avait pas : un seuil unique, dimensionnellement correct, compatible avec toutes les observations connues.
+
+Ce qui reste à faire est clair. La prochaine étape n'est pas d'expliquer davantage, mais de calculer une seule prédiction --- le spectre du fond diffus après le rebond --- sans rien ajuster. Si elle est confirmée, le reste de l'édifice mérite d'être construit. Si elle est réfutée, nous aurons appris quelque chose.
+
+\appendix
+
+% =====================================================================
+\chapter{Analyse dimensionnelle}\label{an:dimensions}
+% =====================================================================
+
+\section{L'équation 2.3 de la version 1}
+
+La version 1 définissait le seuil d'activation par $E_c = \hbar c^5/(G^2 M_{\rm crit})$. En unités SI :
+\begin{equation}
+[\hbar] = \mathrm{kg\,m^2\,s^{-1}}, \quad [c] = \mathrm{m\,s^{-1}}, \quad [G] = \mathrm{m^3\,kg^{-1}\,s^{-2}}, \quad [M] = \mathrm{kg},
+\end{equation}
+d'où
+\begin{equation}
+\left[\frac{\hbar c^5}{G^2 M}\right] = \frac{\mathrm{kg\,m^2\,s^{-1}}\cdot\mathrm{m^5\,s^{-5}}}{\mathrm{m^6\,kg^{-2}\,s^{-4}}\cdot\mathrm{kg}} = \mathrm{kg^2\,m\,s^{-2}},
+\end{equation}
+qui diffère d'une énergie ($\mathrm{kg\,m^2\,s^{-2}}$) d'un facteur $\mathrm{kg/m}$, comme l'avait relevé la version 1 (annexe A.8.2d).
+
+\section{La correction naturelle}
+
+Les seules combinaisons de $\hbar$, $c$ et $G$ qui donnent une densité et une énergie sont :
+\begin{equation}
+\rhoPl = \frac{c^5}{\hbar G^2} \;\;[\mathrm{kg\,m^{-3}}], \qquad E_{\rm Pl} = \sqrt{\frac{\hbar c^5}{G}} \;\;[\mathrm{kg\,m^2\,s^{-2}}].
+\end{equation}
+Le seuil de la version 1 se lit donc naturellement comme une \emph{densité} : la densité de Planck, formée des mêmes constantes sans masse critique (avec $\hbar$ au dénominateur au lieu du numérateur). Vérification : $[c^5/(\hbar G^2)] = \mathrm{m^5 s^{-5}}/(\mathrm{kg\,m^2 s^{-1}}\cdot\mathrm{m^6 kg^{-2} s^{-4}}) = \mathrm{kg\,m^{-3}}$.
+
+\section{Les autres équations de cette version}
+
+Toutes les équations numérotées de ce document ont été vérifiées dimensionnellement. Dans \eqref{eq:friedmann}, $\rho/\rhos$ est sans dimension et $G\rho$ a la dimension d'un temps$^{-2}$ ; dans \eqref{eq:mstar}, $c^6/(G^3\rhos)$ a la dimension d'une masse au carré.
+
+% =====================================================================
+\chapter{Dérivations}\label{an:derivations}
+% =====================================================================
+
+\section{Solution exacte du rebond}
+
+Pour $k=0$ et $\rho = \rhos (a_b/a)^{3(1+w)}$, posons $u = (a/a_b)^{3(1+w)}$, de sorte que $\rho = \rhos/u$ et $H = \dot u / (3(1+w)u)$. L'équation \eqref{eq:friedmann} devient
+\begin{equation}
+\frac{\dot u^2}{9(1+w)^2u^2} = \frac{8\pi G\rhos}{3}\,\frac{u-1}{u^2}
+\quad\Longrightarrow\quad
+\dot u^2 = 24\pi G\rhos(1+w)^2\,(u-1).
+\end{equation}
+Avec $u(0)=1$, la solution est $u = 1 + 6\pi G\rhos(1+w)^2t^2$, ce qui donne \eqref{eq:solution}. On vérifie : $\dot u = 12\pi G\rhos(1+w)^2 t$, donc $\dot u^2 = 144\pi^2G^2\rhos^2(1+w)^4t^2 = 24\pi G\rhos(1+w)^2(u-1)$.
+
+\section{Masse critique}
+
+En égalant $R_b = (3M/4\pi\rhos)^{1/3}$ et $r_s = 2GM/c^2$ : $\;3M/(4\pi\rhos) = 8G^3M^3/c^6$, d'où $M_\ast^2 = 3c^6/(32\pi G^3\rhos)$.
+
+\section{Équation d'effondrement}
+
+L'équation \eqref{eq:os} se dérive en appliquant \eqref{eq:friedmann} avec $k=+1$ à l'intérieur de la boule (géométrie de Friedmann fermée), le rayon physique de la surface étant $R = a\,\chi_0$. Son intégration numérique (figure~\ref{fig:trajectoire}) utilise la forme différentiée
+\begin{equation}
+\ddot R = -\frac{GM}{R^2} + \frac{4GM\rho}{\rhos R^2}.
+\end{equation}
+
+% =====================================================================
+\chapter{Reproductibilité}
+% =====================================================================
+
+Les figures de ce document sont produites par le script \texttt{calculs/modele\_v2.py} (Python~3, avec \texttt{numpy}, \texttt{scipy} et \texttt{matplotlib}) :
+\begin{center}\ttfamily python3 calculs/modele\_v2.py\end{center}
+Le script affiche aussi les valeurs numériques citées dans le texte (densités de référence, rayons de rebond, masse critique). Le document se compile avec XeLaTeX à partir du fichier \texttt{tex/resurgence\_v2.tex}.
+
+\backmatter
+\begin{thebibliography}{99}\small
+\bibitem{penrose1965} R.~Penrose, « Gravitational collapse and space-time singularities », \emph{Phys. Rev. Lett.} \textbf{14}, 57 (1965).
+\bibitem{hawkingpenrose1970} S.~W.~Hawking et R.~Penrose, « The singularities of gravitational collapse and cosmology », \emph{Proc. R. Soc. Lond. A} \textbf{314}, 529 (1970).
+\bibitem{ashtekarsingh2011} A.~Ashtekar et P.~Singh, « Loop quantum cosmology: a status report », \emph{Class. Quantum Grav.} \textbf{28}, 213001 (2011).
+\bibitem{taveras2008} V.~Taveras, « Corrections to the Friedmann equations from LQG for a universe with a free scalar field », \emph{Phys. Rev. D} \textbf{78}, 064072 (2008).
+\bibitem{poplawski2010} N.~J.~Popławski, « Cosmology with torsion: an alternative to cosmic inflation », \emph{Phys. Lett. B} \textbf{694}, 181 (2010), arXiv:1007.0587.
+\bibitem{poplawski2021} N.~Popławski, « Gravitational collapse of a fluid with torsion into a universe in a black hole », arXiv:2008.02136 (2020).
+\bibitem{haggard2015} H.~M.~Haggard et C.~Rovelli, « Quantum-gravity effects outside the horizon spark black to white hole tunneling », \emph{Phys. Rev. D} \textbf{92}, 104020 (2015), arXiv:1407.0989.
+\bibitem{delorenzo2016} T.~De~Lorenzo et A.~Perez, « Improved black hole fireworks: asymmetric black-hole-to-white-hole tunneling scenario », \emph{Phys. Rev. D} \textbf{93}, 124018 (2016), arXiv:1512.04566.
+\bibitem{steinhardt2002} P.~J.~Steinhardt et N.~Turok, « A cyclic model of the universe », \emph{Science} \textbf{296}, 1436 (2002).
+\bibitem{penrose2010} R.~Penrose, \emph{Cycles of Time}, Bodley Head, Londres (2010).
+\bibitem{randall1999} L.~Randall et R.~Sundrum, « An alternative to compactification », \emph{Phys. Rev. Lett.} \textbf{83}, 4690 (1999).
+\bibitem{dgp2000} G.~Dvali, G.~Gabadadze et M.~Porrati, « 4D gravity on a brane in 5D Minkowski space », \emph{Phys. Lett. B} \textbf{485}, 208 (2000).
+\bibitem{shtanov2003} Y.~Shtanov et V.~Sahni, « Bouncing braneworlds », \emph{Phys. Lett. B} \textbf{557}, 1 (2003), arXiv:gr-qc/0208047.
+\bibitem{astashenok2015} S.~Capozziello, M.~De~Laurentis, R.~Farinelli et S.~D.~Odintsov, « The mass-radius relation for neutron stars in $f(R)$ gravity », arXiv:1509.04163 (densités centrales maximales des équations d'état BSk19--21 et SLy, en relativité générale).
+\bibitem{alice2016} ALICE Collaboration, « Measurement of transverse energy at midrapidity in Pb--Pb collisions at $\sqrt{s_{NN}}=2{,}76$\,TeV », \emph{Phys. Rev. C} \textbf{94}, 034903 (2016), arXiv:1603.04775.
+\bibitem{desi2025} DESI Collaboration, « DESI DR2 Results II: measurements of baryon acoustic oscillations and cosmological constraints », arXiv:2503.14738 (2025).
+\bibitem{capozziello2025} S.~Capozziello \emph{et al.}, « Is dark energy dynamical in the DESI era? A critical review », arXiv:2512.10585 (2025).
+\bibitem{ashtekar2020} A.~Ashtekar, B.~Gupt, D.~Jeong et V.~Sreenath, « Alleviating the tension in the cosmic microwave background using Planck-scale physics », \emph{Phys. Rev. Lett.} \textbf{125}, 051302 (2020).
+\bibitem{fukugita2004} M.~Fukugita et P.~J.~E.~Peebles, « The cosmic energy inventory », \emph{Astrophys. J.} \textbf{616}, 643 (2004).
+\end{thebibliography}
+
+\end{document}

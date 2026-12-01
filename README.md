@@ -1,132 +1,107 @@
-# The Primordial Resurgence
+# La Résurgence Primordiale
 
-### Manifestation of a white hole under a 4D quantum engine
+### Le rebond gravitationnel, des trous noirs à l'origine de l'Univers
 
-**Author:** Joël Broutin
-**Field:** Theoretical physics — cosmology, extra dimensions
+**Auteur :** Joël Broutin
+**Domaine :** physique théorique, cosmologie
+**Version actuelle :** 2 (décembre 2026) · [version 1 (août 2026)](archives/v1/)
 
-> "Nothing is created, nothing is lost, everything is transferred."
+> « Rien ne se crée, rien ne se perd, tout se transfère. »
 
-Independent research work, carried out with real simulation tools
-(PYTHIA8, CAMB) and submitted for external review. This is neither a
-published paper nor an established theory: it's a speculative research
-program that documents its results as thoroughly as its limitations.
+Essai de physique théorique, travail indépendant non évalué par les pairs.
+Ce n'est ni un article publié ni une théorie établie : c'est un **programme de
+recherche**, dont chaque étape peut être vérifiée, contestée ou réfutée.
 
-## The model in brief
+📄 **[Lire le document (PDF, 31 pages)](paper/la_resurgence_primordiale_v2.pdf)**
 
-The observable universe is modeled as a 3D membrane embedded in a
-4-spatial-dimension spacetime (the *bulk*). Five ideas carry the whole
-framework:
+## L'idée en une équation
 
-- **4D engine** — a class of particles native to 4D that mediate
-  mass/energy transfer between the 3D membrane and the bulk, the way a
-  photon or gluon mediates their respective interactions.
-- **Activation threshold Ec** — 3D-4D coupling stays at zero below a
-  critical energy density, activating only at the core of
-  gravitational collapses or ultra-high-energy collisions.
-- **Topological Quantum Signature** — information swallowed by a black
-  hole isn't destroyed: it's encoded as a topological invariant
-  (Chern-Simons number) conserved at the dimensional interface,
-  preserving quantum unitarity.
-- **Saturation threshold ρmax** — the 4D reservoir has finite capacity.
-  Once saturated, the system undergoes a gravitational phase
-  inversion: attractive gravity becomes repulsive.
-- **5-phase cosmological cycle** — 3D expansion → 3D→4D transfer → 4D
-  accumulation → phase inversion → expulsion (the Primordial
-  Resurgence = white hole), over an eternal cycle on the order of
-  10¹⁰-10¹¹ years.
-
-## What the model proposes to reformulate
-
-| Standard model (ΛCDM) problem | Proposed approach |
-|---|---|
-| Initial singularity | Finite saturation threshold ρmax |
-| Hawking information paradox | 3D→4D transfer encoded by the Quantum Signature |
-| Low initial entropy | Reset via the Signature's filtering |
-| Dark matter (~27%) | Gravitational shadow of residual mass stored in 4D |
-| Dark energy (~68%) | Mechanical pressure of the 4D membrane on 3D |
-| Hierarchy problem | Planck scale as the coupling threshold Ec |
-
-## Real simulations
-
-- **PYTHIA8.317** — leading-order Monte Carlo generation of a heavy
-  invisible mediator (1 TeV Z', axial-vector coupling) against the
-  pp→Z(→νν)+jet background at √s = 13 TeV. Asimov significance of
-  1.36σ at 139 fb⁻¹ (full ATLAS Run 2), projected to 5σ at ~1867 fb⁻¹
-  — within reach of the HL-LHC.
-- **CAMB** (the Boltzmann code used by the Planck collaboration) —
-  calculation of the CMB power spectrum for a primordial spectrum
-  modified by the entropy-filtering mechanism, reproducing the
-  large-scale power deficit (l = 2-30) documented by Planck since
-  2013.
-- **Dynamical stability study** — modeling the cosmological cycle as a
-  discrete first-return map; depending on the nature of the
-  purification mechanism, the system converges either to a single
-  equilibrium or to genuine bistability (two possible fates depending
-  on initial conditions).
-
-## Acknowledged limits and tensions
-
-Rather than smoothing them over, the thesis explicitly documents its
-own flaws (Appendix A):
-
-- Unresolved dimensional inconsistency in the Ec threshold equation —
-  symbolic check in Appendix A.8.2d, corrected but not yet found.
-- Identified circularity between ρmax and the Hubble constant H0: an
-  acknowledged construction error, not a minor fine-tuning point up
-  for discussion (Appendix A.8.2a).
-- Internal contradiction between the strict unitarity claimed in
-  Chapter III and the dissipative formalism (Lindblad equation) used
-  to describe entropic filtering (Appendix A.8.1).
-- Four distinct tensions in the unifying dark matter / dark energy /
-  cosmological cycle hypothesis, two of which the author himself
-  judges severe (Appendix A.7.5).
-- The exponent n of the power law σ ∝ (E/Ec)ⁿ, predicted for the LHC,
-  remains a free parameter not derived from the underlying theory —
-  so not yet a fully falsifiable prediction.
-
-## External feedback incorporated
-
-Critical review by **Dr. Ulrich Haisch** (Max Planck Institute for
-Physics), author of reference work on the sensitivity of simplified
-dark matter models. His comments led to revising the coupling
-structure used in the LHC simulation (switching to a purely
-axial-vector coupling to avoid exclusion by direct detection) and to
-incorporating missing dijet resonance constraints.
-
-## Repository contents
+Tout repose sur un postulat unique : il existe une **densité maximale ρs**
+au-delà de laquelle la gravité devient répulsive. Dans l'équation de Friedmann :
 
 ```
-paper/                   # full document (PDF, ~77 pages)
-notes-techniques/        # scripts generating the 3 notes deposited on Zenodo
-simulations/
-├── pythia8/              # real Monte Carlo simulation (LHC signature)
-└── camb/                 # CMB spectrum calculation (low-l deficit)
-analyse/                  # dimensional checks, Z/top width margins, NANOGrav redshift
-figures/                  # matplotlib scripts for every figure in the thesis
+H² = (8πG/3) · ρ · (1 − ρ/ρs) − k c²/a²
 ```
 
-## Zenodo
+Loin de ρs, on retrouve la relativité générale. À ρs, l'effondrement s'arrête
+et rebondit : plus de singularité, ni au début de l'Univers ni au centre des
+trous noirs.
 
-| Note | DOI |
+## Ce que montre la version 2
+
+- **Un rebond exact.** Pour un Univers plat, l'équation s'intègre :
+  a(t) = a_b [1 + 6πGρs(1+w)² t²]^(1/(3(1+w))), suivi d'une brève phase de
+  « super-inflation ».
+- **Une réalisation « 4D ».** La même équation apparaît dans les mondes-branes
+  à dimension supplémentaire de type temps (Shtanov & Sahni, 2003) et en
+  cosmologie quantique à boucles.
+- **Le trou noir comme rebond caché.** Appliqué à l'effondrement d'une étoile
+  (modèle d'Oppenheimer–Snyder), le postulat donne un rebond derrière l'horizon,
+  suivi d'une phase trou blanc (dans l'esprit de Haggard & Rovelli, 2015).
+- **Les observations fixent l'échelle.** Étoiles à neutrons et collisions
+  plomb–plomb d'ALICE imposent **ρs ≳ 4×10¹⁹ kg/m³** ; l'échelle naturelle est
+  la densité de Planck.
+- **Le cycle exige une énergie noire qui faiblit**, ce que les données DESI
+  (2025) suggèrent sans le démontrer.
+- Matière noire, énergie noire et information sont rangées dans un chapitre
+  **« Pistes spéculatives »**, avec les tests que chacune doit passer.
+
+## Ce qui a changé depuis la version 1
+
+| Version 1 | Version 2 |
 |---|---|
-| [A Testable Missing-Energy Signature at the LHC from a Weakly-Coupled Heavy Invisible Mediator](https://zenodo.org/records/21822046) | 10.5281/zenodo.21822046 |
-| [A Phenomenological Match to the Planck Low-l Power Deficit from an Entropy-Filtering Mechanism](https://zenodo.org/records/21820376) | 10.5281/zenodo.21820376 |
-| [A Testable Nanohertz Gravitational-Wave Signature from a QCD-Scale Cosmological Saturation Event](https://zenodo.org/records/21809343) | 10.5281/zenodo.21809343 |
+| Cinq mécanismes (particules-moteurs 4D, seuil Ec, seuil ρmax, signature topologique, inversion de phase) | Un seul paramètre, ρs |
+| Ec ≈ 10¹⁸ kg/m³ et ρmax ≈ 10⁻²⁶ kg/m³ (44 ordres de grandeur d'écart) | Un seuil unique, contraint par les observations |
+| Équation du seuil non homogène à une énergie | Densité de Planck c⁵/(ħG²), dimensionnellement correcte |
+| Matière noire et énergie noire « résolues » | Pistes spéculatives, avec leurs tests |
+| Travaux voisins peu cités | Positionnement face à la LQC, Popławski, Haggard–Rovelli, Shtanov–Sahni, Steinhardt–Turok |
 
-Details on each note: see `notes-techniques/README.md`.
+## Les notes techniques de la version 1
 
-## Note on code provenance
+Déposées sur Zenodo (CC BY 4.0) et réévaluées au chapitre 8 de la version 2 :
 
-The scripts in `notes-techniques/`, `simulations/`, `analyse/`, and
-`figures/` are provided as-is. The script that assembles the full
-77-page document (`build_full.py`) is not included in this archive —
-only its output (the PDF in `paper/`) is guaranteed faithful.
+| Note | Statut dans la version 2 |
+|---|---|
+| [Missing-energy signature at the LHC](https://zenodo.org/records/21822046) | Découplée du modèle : le LHC n'atteint pas ρs |
+| [Planck low-ℓ power deficit](https://zenodo.org/records/21820376) | Compatible, mais à recalculer depuis l'équation du rebond au lieu d'être ajustée |
+| [Nanohertz gravitational-wave signature](https://zenodo.org/records/21809343) | En tension avec la contrainte des étoiles à neutrons |
 
-## License
+Les scripts de ces notes (PYTHIA8, CAMB) sont conservés dans
+[`archives/v1/`](archives/v1/), avec la thèse originale.
 
-Creative Commons Attribution 4.0 International (CC BY 4.0) —
-consistent with the license already applied to the three technical
-notes on Zenodo. See `LICENSE`.
+## Contenu du dépôt
+
+```
+paper/      document v2 (PDF)
+tex/        sources LaTeX (latexmk -xelatex resurgence_v2.tex)
+calculs/    modele_v2.py : toutes les figures et valeurs numériques
+figures/    figures générées
+archives/v1 version 1 complète (thèse de 77 pages, notes, simulations)
+```
+
+Reproduire les figures :
+
+```bash
+pip install numpy scipy matplotlib
+python3 calculs/modele_v2.py
+```
+
+## Programme de travail
+
+1. Calculer le spectre primordial à travers le rebond, puis le fond diffus avec CAMB, sans paramètre ajusté.
+2. Choisir un cadre théorique pour la saturation (LQC, Einstein–Cartan ou branes de Shtanov–Sahni).
+3. Modéliser le rebond d'une étoile réaliste (pression, rotation) et la phase trou blanc.
+4. Trancher la question de l'information (conservation ou remise à zéro).
+5. Relier énergie noire variable et recontraction.
+6. Faire le bilan de masse de la piste « matière noire » sur plusieurs cycles.
+
+## Transparence
+
+La version 2 a été restructurée et rédigée avec l'aide d'un assistant d'IA
+(Claude, Anthropic), à partir de la version 1 et sous la direction de l'auteur.
+
+## Licence
+
+Creative Commons Attribution 4.0 International (CC BY 4.0). Voir `LICENSE`.
 
 © 2026 Joël Broutin

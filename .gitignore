@@ -1,0 +1,9 @@
+tex/*.aux
+tex/*.log
+tex/*.out
+tex/*.toc
+tex/*.fls
+tex/*.fdb_latexmk
+tex/*.xdv
+tex/*.pdf
+__pycache__/
