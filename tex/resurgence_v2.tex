@@ -23,7 +23,7 @@
 {\normalsize Wimereux, décembre 2026\par}
 \vspace{14mm}
 {\small\color{encre!70}Travail indépendant, non évalué par les pairs.\\
-Version révisée de « La Résurgence Primordiale » (août 2026).\par}
+Version révisée de « La Résurgence Primordiale » (août 2026).\\ Mise à jour après la note technique n°\,1.\par}
 \end{titlepage}
 
 \cleardoublepage
@@ -411,7 +411,7 @@ La version 1 avait isolé trois prédictions, déposées sous forme de notes tec
 Prédiction v1 & Ce qu'elle affirmait & Statut dans la version 2 \\
 \midrule
 Énergie manquante au LHC & un médiateur invisible de 1\,TeV (simulation PYTHIA8), observable au HL-LHC & \textbf{Découplée du modèle.} Avec $\rhos\gtrsim4\times10^{19}\kgm$, le LHC n'atteint pas le seuil. La note reste une étude valable d'un modèle simplifié de matière noire, mais elle ne teste plus la Résurgence Primordiale. \\
-Déficit de puissance du CMB aux grandes échelles & suppression du spectre primordial ajustée sur l'anomalie de Planck (CAMB) & \textbf{Compatible, à refaire.} Les modèles à rebond prédisent génériquement une telle suppression \cite{ashtekar2020}. Il faut la \emph{calculer} à partir de l'équation \eqref{eq:friedmann} au lieu de l'ajuster. \\
+Déficit de puissance du CMB aux grandes échelles & suppression du spectre primordial ajustée sur l'anomalie de Planck (CAMB) & \textbf{Calculée (note n°\,1) : non confirmée.} Avec des états initiaux simples, le rebond produit un \emph{excès} aux grandes échelles, pas un déficit. Un déficit exige un état initial particulier \cite{ashtekar2020}. \\
 Ondes gravitationnelles nanohertz & une saturation cosmique à l'échelle de la transition QCD, reproduisant le signal de NANOGrav & \textbf{En tension.} La transition QCD a lieu vers $9\times10^{17}\kgm$, en dessous de la densité des étoiles à neutrons : une saturation à cette densité est exclue par le postulat d'universalité. \\
 \bottomrule
 \end{tabularx}
@@ -421,12 +421,15 @@ Ondes gravitationnelles nanohertz & une saturation cosmique à l'échelle de la 
 
 \section{Ce qu'un rebond laisse dans le ciel}
 
-La signature la plus prometteuse d'un rebond se trouve dans les plus grandes structures du ciel : le fond diffus cosmologique. Dans les modèles où le rebond précède une courte phase d'inflation, les fluctuations dont la longueur d'onde dépassait la taille de l'Univers au moment du rebond sont \emph{atténuées}. Cela se traduit par :
+La signature la plus prometteuse d'un rebond se trouve dans les plus grandes structures du ciel : le fond diffus cosmologique. Les fluctuations dont la longueur d'onde dépassait l'échelle de courbure au moment du rebond ne le traversent pas de façon adiabatique : leur spectre est modifié. La première version de ce chapitre affirmait que cette modification était génériquement une \emph{atténuation}, qui expliquerait le déficit de puissance observé par Planck aux grands angles ($\ell\lesssim30$, à environ $3\,\sigma$).
+
+La note technique n°\,1 (décembre 2026) a fait le calcul, sans paramètre ajusté, en suivant les fluctuations à travers le rebond de l'équation \eqref{eq:friedmann}. Son résultat corrige cette affirmation :
 \begin{itemize}
-  \item un déficit de puissance aux grands angles ($\ell \lesssim 30$), qui correspond à une anomalie effectivement observée par Planck à environ $3\,\sigma$ \cite{ashtekar2020} ;
-  \item une suppression correspondante dans les modes B de polarisation aux grandes échelles, que les expériences des prochaines années, comme le satellite LiteBIRD, chercheront à mesurer.
+  \item avec les deux états initiaux les plus simples (vide fixé au rebond, ou vide imposé pendant la contraction), le rebond \emph{renforce} la puissance aux grandes échelles, d'un facteur qui croît comme $k^{-1}$ à $k^{-1/2}$ ;
+  \item pour rester compatible avec Planck, l'échelle du rebond étirée jusqu'à aujourd'hui doit dépasser environ 7 à 14 milliards de parsecs, soit à peu près la taille de l'Univers observable ;
+  \item un \emph{déficit} n'apparaît qu'avec des états initiaux particuliers, comme celui d'Ashtekar et Gupt \cite{ashtekar2020}.
 \end{itemize}
-La note CMB de la version 1 reproduisait le premier point en \emph{choisissant} l'échelle de coupure. La version 2 propose de la \emph{déduire} : l'échelle de suppression dépend de la densité au rebond et du nombre d'« e-folds » d'expansion qui ont suivi. C'est le premier calcul du programme de travail (chapitre~\ref{ch:programme}).
+La question ouverte devient donc : le cycle de la Résurgence Primordiale impose-t-il aux fluctuations un état initial particulier, et lequel ?
 
 \section{Ce que le modèle ne prédit pas}
 
@@ -474,7 +477,7 @@ Ces trois pistes partagent un défaut : elles ne sont pas encore reliées à l'�
 Voici, par ordre de priorité, les étapes qui permettraient de faire progresser la Résurgence Primordiale. Chacune produit un résultat vérifiable, qu'il soit favorable ou non.
 
 \begin{enumerate}[label=\textbf{Étape \arabic*.},leftmargin=*,itemsep=6pt]
-  \item \textbf{Calculer le spectre primordial} des fluctuations à travers le rebond décrit par l'équation \eqref{eq:friedmann}, puis le spectre du fond diffus avec CAMB, sans paramètre ajusté. Comparer au déficit de Planck et prédire la suppression des modes B. \emph{Outils : équation de Mukhanov--Sasaki, CAMB.}
+  \item \textbf{Calculer le spectre primordial} des fluctuations à travers le rebond décrit par l'équation \eqref{eq:friedmann}, puis le spectre du fond diffus avec CAMB, sans paramètre ajusté. \emph{Réalisée : note technique n°\,1. Résultat : excès de puissance avec les états simples ; échelle du rebond au-delà de 7 à 14 milliards de parsecs.} Suite : déterminer l'état initial des fluctuations imposé par la contraction précédente, et calculer les modes tensoriels.
   \item \textbf{Choisir un cadre théorique} pour l'origine de la saturation : cosmologie quantique à boucles, torsion d'Einstein--Cartan, ou branes de Shtanov--Sahni. Le troisième est le plus fidèle à l'intuition « 4D » de départ ; il faut en étudier la stabilité.
   \item \textbf{Modéliser le rebond d'une étoile} au-delà de la boule de poussière : avec pression, en rotation, et raccorder l'intérieur à une géométrie extérieure de type Haggard--Rovelli. Estimer la durée de la phase trou noir vue de l'extérieur.
   \item \textbf{Trancher sur l'information} : conservation (avec cycles croissants) ou remise à zéro (avec perte d'information), et en tirer les conséquences pour le cycle.
@@ -489,7 +492,7 @@ La Résurgence Primordiale est née d'une intuition : l'Univers ne commence pas 
 
 Elle montre aussi ce que les observations imposent : la densité de saturation dépasse celle des collisions d'ions lourds du LHC --- vingt fois la densité d'une étoile à neutrons --- et elle est vraisemblablement proche de la densité de Planck. Cette contrainte coûte au modèle ses prédictions au LHC et sa signature nanohertz, mais elle lui donne une cohérence qu'il n'avait pas : un seuil unique, dimensionnellement correct, compatible avec toutes les observations connues.
 
-Ce qui reste à faire est clair. La prochaine étape n'est pas d'expliquer davantage, mais de calculer une seule prédiction --- le spectre du fond diffus après le rebond --- sans rien ajuster. Si elle est confirmée, le reste de l'édifice mérite d'être construit. Si elle est réfutée, nous aurons appris quelque chose.
+Ce qui reste à faire est clair. La prochaine étape n'était pas d'expliquer davantage, mais de calculer une seule prédiction --- le spectre du fond diffus après le rebond --- sans rien ajuster. C'est fait (note technique n°\,1), et nous avons appris quelque chose : le rebond, avec des états initiaux simples, ne produit pas le déficit observé par Planck, et son échelle doit être repoussée au-delà de l'horizon observable. La question suivante est désormais précise : quel état les fluctuations héritent-elles de l'Univers précédent ?
 
 \appendix
 

@@ -1,0 +1,188 @@
+\input{note_preambule}
+
+\begin{document}
+\thispagestyle{empty}
+
+{\color{accent}\small\scshape La Résurgence Primordiale --- note technique n° 1\par}
+\vspace{6pt}
+{\color{encre}\LARGE Ce que le rebond laisse dans le ciel\par}
+\vspace{4pt}
+{\large\itshape Spectre primordial à travers un rebond de saturation,\\ et conséquences pour le fond diffus cosmologique\par}
+\vspace{10pt}
+{\normalsize Joël Broutin \quad·\quad décembre 2026\par}
+\vspace{4pt}
+{\small\color{encre!70}Étape 1 du programme de travail de la version 2. Travail indépendant, non évalué par les pairs.\par}
+\vspace{10pt}
+\noindent{\color{or}\rule{\linewidth}{0.6pt}}
+
+\begin{enclair}
+La version 2 annonçait que la principale signature observable d'un rebond serait un \emph{déficit} de puissance aux grandes échelles du fond diffus cosmologique, comme celui que mesure Planck. Nous l'avons calculé sans paramètre ajusté. Résultat : avec les deux états initiaux les plus simples, le rebond produit l'\emph{inverse}, un \emph{excès} de puissance aux grandes échelles. Le modèle n'est pas réfuté pour autant : il faut seulement que l'échelle du rebond soit aujourd'hui plus grande qu'environ 7 à 14 milliards de parsecs, c'est-à-dire au-delà de ce que l'on observe. Le déficit de Planck, lui, ne peut s'expliquer que par un état initial d'un type particulier.
+\end{enclair}
+
+\section{Objectif}
+
+L'étape 1 du programme de travail consistait à calculer le spectre des fluctuations primordiales à travers le rebond décrit par l'équation de Friedmann avec saturation, puis le spectre de température du fond diffus, \emph{sans ajuster} l'échelle de la modification --- contrairement à la note CMB de la version 1, qui choisissait l'échelle de coupure pour reproduire l'anomalie. La question posée est simple : un rebond de saturation produit-il, de lui-même, un déficit de puissance aux grands angles ?
+
+\section{Modèle}
+
+\subsection{Fond}
+
+Nous utilisons les unités de Planck ($G=\hbar=c=1$, $\kappa = 8\pi$). L'Univers est plat, rempli d'un champ scalaire $\phi$ de potentiel $V(\phi)=\tfrac12 m^2\phi^2$. La dynamique suit la forme effective de la saturation :
+\begin{equation}\label{eq:fond}
+H^2 = \frac{\kappa}{3}\,\rho\left(1-\frac{\rho}{\rhos}\right), \qquad
+\dot H = -\frac{\kappa}{2}\,\dot\phi^2\left(1-\frac{2\rho}{\rhos}\right), \qquad
+\ddot\phi + 3H\dot\phi + V'(\phi) = 0,
+\end{equation}
+avec $\rho = \tfrac12\dot\phi^2 + V$. Pour traverser le rebond ($H=0$) sans difficulté numérique, nous intégrons $H$ par son équation d'évolution plutôt que par la contrainte. Les paramètres sont ceux, usuels, de la littérature de la cosmologie quantique à boucles : $\rhos = 0{,}41\,\rhoPl$, $m = 1{,}21\times10^{-6}$, $\phi_B = 1{,}15$ au rebond, facteur d'échelle $a_B = 1$ au rebond. Le rebond est alors dominé par l'énergie cinétique du champ.
+
+L'échelle caractéristique du rebond est fixée par la courbure au rebond :
+\begin{equation}
+k_s = a_B\sqrt{R_B/6} \approx 3{,}21 \quad\text{(unités de Planck)}.
+\end{equation}
+
+\subsection{Perturbations}
+
+Les perturbations scalaires sont décrites par la variable de Mukhanov--Sasaki $v_k = aQ_k$, qui obéit, en temps conforme $\eta$, à
+\begin{equation}\label{eq:ms}
+v_k'' + \left(k^2 + a^2 m_{\rm eff}^2 - \frac{a''}{a}\right) v_k = 0, \qquad \frac{a''}{a} = a^2\left(\dot H + 2H^2\right),
+\end{equation}
+avec la masse effective
+\begin{equation}
+m_{\rm eff}^2 = V'' + \mathfrak{f}\,V + 2\sqrt{\frac{3\kappa}{\rho}}\,\dot\phi\,V', \qquad \mathfrak{f} = \frac{3\kappa\dot\phi^2}{\rho}.
+\end{equation}
+Cette forme ne contient pas $1/H$ et reste donc finie au rebond ; en phase d'expansion, elle redonne exactement l'équation de la relativité générale. C'est la prescription de type « métrique habillée » d'Agullo, Ashtekar et Nelson \cite{aan2013a}. Près du rebond, le potentiel est négligeable et le terme dominant est $a''/a$ : le résultat dépend donc peu de ce choix.
+
+\subsection{États initiaux}
+
+Le spectre dépend de l'état quantique des perturbations avant ou au rebond. Nous en considérons deux, les plus simples :
+\begin{itemize}
+  \item \textbf{État A} : vide de Minkowski instantané au rebond, $v_k = 1/\sqrt{2k}$, $v_k' = -ik\,v_k$ à $t=0$ ;
+  \item \textbf{État B} : même vide, mais imposé dans la phase de contraction, à $t=-500\,t_{\rm Pl}$, où tous les modes étudiés sont à l'intérieur de l'horizon. C'est l'état le plus naturel si l'on prend au sérieux l'idée d'un Univers précédent.
+\end{itemize}
+
+\subsection{Du rebond à l'inflation}
+
+Chaque mode est intégré à travers le rebond jusqu'à $t = 500\,t_{\rm Pl}$, dans la phase dominée par l'énergie cinétique. Le mode y est redevenu adiabatique ($a''/a \ll k^2$) : on le décompose sur les modes de fréquence positive et négative, $v_k = \alpha_k u_k + \beta_k u_k^*$. L'évolution jusqu'à l'inflation est alors adiabatique, et le spectre primordial vaut, en moyenne sur les oscillations rapides en $k$ (qui se moyennent dans le ciel) :
+\begin{equation}\label{eq:facteur}
+\frac{P(k)}{P_{\rm standard}(k)} = 1 + 2|\beta_k|^2,
+\end{equation}
+où $P_{\rm standard}$ est le spectre d'une inflation sans rebond, que nous prenons égal au spectre mesuré par Planck ($A_s = 2{,}1\times10^{-9}$, $n_s = 0{,}9649$).
+
+\subsection{Vérifications numériques}
+
+\begin{itemize}
+  \item La normalisation $|\alpha_k|^2 - |\beta_k|^2 = 1$ est respectée à $2\times10^{-7}$ près pour les 160 modes calculés.
+  \item Le résultat ne dépend pas de l'instant de projection ni de l'instant initial de l'état B (tableau~\ref{tab:conv}).
+  \item À la projection, $W^2/k^2 = 1$ à $1\,\%$ près pour le plus petit $k$ étudié, et à mieux que $10^{-4}$ dès $k = 1$ : l'hypothèse adiabatique est satisfaite.
+\end{itemize}
+
+\begin{table}[h]
+\centering\footnotesize
+\begin{tabular}{lccc}
+\toprule
+ & $k = 0{,}2$ & $k = 1$ & $k = 3$ \\
+\midrule
+État A, projection à $t = 250/500/1500$ & $2{,}566 / 2{,}565 / 2{,}565$ & $0{,}3327$ (×3) & $0{,}04573$ (×3) \\
+État B, départ à $t = -250/-500/-1500$ & $4{,}919 / 4{,}918 / 4{,}923$ & $1{,}318 / 1{,}318 / 1{,}317$ & $0{,}1823$ (×3) \\
+\bottomrule
+\end{tabular}
+\caption{Valeurs de $|\beta_k|^2$ selon les instants de projection et de départ : le calcul est convergé.}
+\label{tab:conv}
+\end{table}
+
+\section{Résultat 1 : le rebond renforce les grandes échelles}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{fig7_spectre_primordial}
+\caption{Rapport du spectre primordial au spectre standard, éq.~\eqref{eq:facteur}, en fonction du nombre d'onde rapporté à l'échelle du rebond. En traits fins, le résultat brut, avec ses oscillations ; en traits épais, la moyenne. Les deux états donnent un \emph{excès} de puissance pour $k \lesssim k_s$.}
+\label{fig:primordial}
+\end{figure}
+
+La figure~\ref{fig:primordial} montre le résultat central. Pour les modes plus courts que l'échelle du rebond ($k \gtrsim 2\,k_s$), le rebond ne laisse aucune trace : le spectre est le spectre standard. Pour les modes plus longs, la puissance est \emph{renforcée}, d'autant plus que le mode est long : le facteur croît comme $k^{-0{,}97}$ pour l'état A et comme $k^{-0{,}48}$ pour l'état B. À $k = 0{,}03\,k_s$, il vaut environ 12 (état A) et 15 (état B).
+
+L'explication physique est simple. Au moment du rebond, la courbure de l'espace-temps varie en un temps de l'ordre du temps de Planck. Les modes plus longs que l'échelle de courbure ne suivent pas ce changement brutal de façon adiabatique : ils sont « secoués » et ressortent excités, avec plus de puissance que dans le vide. C'est le résultat connu de la cosmologie quantique à boucles avec la prescription de la métrique habillée et des états de vide simples \cite{aan2013b}, que nous retrouvons ici avec un code indépendant.
+
+\begin{ouvert}
+Aucun des deux états simples ne produit de déficit. La version 2 de l'essai affirmait que les modèles à rebond prédisent \emph{génériquement} une suppression aux grandes échelles : c'est inexact, et cette note corrige ce point. Les travaux qui obtiennent une suppression le doivent à des états initiaux particuliers : l'état d'Ashtekar et Gupt, construit sur un principe de « régularité quantique » au rebond \cite{ashtekar2020}, ou le « vide non oscillant » \cite{martinbenito2023}. La question devient : la Résurgence Primordiale fournit-elle une raison physique de choisir un tel état ?
+\end{ouvert}
+
+\section{Résultat 2 : le fond diffus impose une borne}
+
+Pour passer au ciel d'aujourd'hui, il faut savoir à quelle échelle actuelle correspond $k_s$. Elle dépend du nombre total d'« e-folds » d'expansion depuis le rebond, que le modèle ne fixe pas. Nous la traitons comme un paramètre libre, $k_{s,0}$, exprimé en Mpc$^{-1}$. Le spectre primordial devient
+\begin{equation}
+P(k) = A_s\left(\frac{k}{k_*}\right)^{n_s-1}\left[1+2|\beta|^2\right]_{k/k_{s,0}},
+\end{equation}
+et le code CAMB \cite{camb} calcule le spectre de température $C_\ell$ du fond diffus (paramètres cosmologiques de Planck 2018). Pour les très grandes échelles non couvertes par le calcul ($k < 0{,}03\,k_s$), le facteur est prolongé par la loi de puissance mesurée.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.92\linewidth]{fig8_cmb}
+\caption{Spectre de température du fond diffus, rapporté au modèle standard, pour l'état A et quatre valeurs de l'échelle actuelle du rebond. La bande grise représente la variance cosmique : l'incertitude incompressible due au fait que l'on n'observe qu'un seul ciel.}
+\label{fig:cmb}
+\end{figure}
+
+La figure~\ref{fig:cmb} et le tableau~\ref{tab:cmb} montrent que l'effet est concentré sur les tout premiers multipôles, et qu'il devient vite important lorsque $k_{s,0}$ augmente.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+$k_{s,0}$ (Mpc$^{-1}$) & $3\times10^{-5}$ & $10^{-4}$ & $3\times10^{-4}$ & $10^{-3}$ \\
+\midrule
+$C_2 / C_2^{\Lambda\rm CDM}$ & $1{,}000$ & $1{,}014$ & $1{,}14$ & $1{,}88$ \\
+Moyenne sur $\ell = 2$--$30$ & $1{,}000$ & $1{,}001$ & $1{,}011$ & $1{,}108$ \\
+\bottomrule
+\end{tabular}
+\caption{Excès de puissance aux grands angles, état A.}
+\label{tab:cmb}
+\end{table}
+
+Planck mesure aux grands angles un \emph{déficit}, pas un excès. Si l'on exige, par convention, que l'excès moyen sur $\ell = 2$--$30$ reste inférieur à 10\,\%, on obtient :
+\begin{equation}\label{eq:borne}
+\boxed{\;k_{s,0} \lesssim 9{,}5\times10^{-4}\ \mathrm{Mpc^{-1}}\ \text{(état A)}, \qquad k_{s,0} \lesssim 4{,}6\times10^{-4}\ \mathrm{Mpc^{-1}}\ \text{(état B)}.\;}
+\end{equation}
+Autrement dit, l'échelle du rebond, étirée jusqu'à aujourd'hui, doit dépasser $2\pi/k_{s,0} \approx 6{,}6$ milliards de parsecs (état A) ou $14$ milliards de parsecs (état B) --- la distance qui nous sépare de la surface d'émission du fond diffus est d'environ 14 milliards de parsecs. Le seuil de 10\,\% est une convention ; une analyse statistique complète avec la vraisemblance de Planck donnerait une borne plus précise, du même ordre de grandeur.
+
+\begin{enclair}
+Si le rebond a eu lieu « assez tôt », c'est-à-dire s'il a été suivi d'assez d'expansion, sa trace est repoussée au-delà de l'horizon observable : le modèle est alors parfaitement compatible avec Planck, mais aussi invisible dans le fond diffus. S'il a eu lieu « tard », il laisse un excès de puissance aux grands angles, que Planck ne voit pas. Il n'y a pas de zone intermédiaire où le rebond expliquerait naturellement le déficit observé, sauf avec un état initial particulier.
+\end{enclair}
+
+\section{Limites}
+
+\begin{itemize}
+  \item \textbf{Potentiel.} Le potentiel $m^2\phi^2$ est défavorisé par Planck (trop d'ondes gravitationnelles primordiales). Il n'intervient ici que par le spectre standard, que nous remplaçons par le spectre mesuré, et par le fond loin du rebond. Le facteur \eqref{eq:facteur}, lui, est fixé près du rebond, où l'énergie cinétique domine : il dépend peu du potentiel.
+  \item \textbf{Prescription.} Nous utilisons la forme effective de la saturation et la masse effective de la métrique habillée. Les approches dites « hybrides » donnent des résultats voisins aux échelles concernées, mais pas identiques.
+  \item \textbf{Moyenne.} Le facteur $1+2|\beta_k|^2$ est une moyenne ; les oscillations en $k$ peuvent laisser une empreinte résiduelle aux plus grandes échelles.
+  \item \textbf{Ce qui n'est pas calculé.} Les modes tensoriels (ondes gravitationnelles primordiales), la polarisation et les non-gaussianités. Ces dernières sont un point important : les modes excités par le rebond produisent aussi des corrélations à trois points \cite{agullo2015}.
+\end{itemize}
+
+\section{Conséquences pour la Résurgence Primordiale}
+
+\begin{enumerate}
+  \item La prédiction « le rebond explique le déficit de Planck » ne tient pas avec des états initiaux simples. La version 2 est corrigée en conséquence.
+  \item Le modèle reste compatible avec les observations, à condition que l'échelle du rebond soit aujourd'hui au-delà d'environ 7 à 14 milliards de parsecs (éq.~\ref{eq:borne}).
+  \item Une question nouvelle et précise apparaît : le cycle de la Résurgence Primordiale --- l'état de l'Univers précédent au moment de la contraction --- impose-t-il un état initial particulier aux perturbations ? Si oui, lequel, et produit-il un déficit ? C'est l'étape suivante naturelle.
+\end{enumerate}
+
+\section*{Reproductibilité}
+
+\begin{itemize}[leftmargin=1.2em]
+  \item \texttt{python3 calculs/etape1\_spectre.py} (2 min) ;
+  \item \texttt{python3 calculs/etape1\_cmb.py} (30 s ; paquet \texttt{camb} requis).
+\end{itemize}
+Les résultats bruts (fichiers \texttt{resultats\_etape1*.json}) sont enregistrés dans le dossier \texttt{calculs/}.
+
+\medskip
+\noindent\small\textbf{Transparence.} Les calculs et la rédaction de cette note ont été réalisés avec l'aide d'un assistant d'IA (Claude, Anthropic), sous la direction de l'auteur.
+
+\begin{thebibliography}{9}\small
+\bibitem{aan2013a} I.~Agullo, A.~Ashtekar et W.~Nelson, « An extension of the quantum theory of cosmological perturbations to the Planck era », \emph{Phys. Rev. D} \textbf{87}, 043507 (2013), arXiv:1211.1354.
+\bibitem{aan2013b} I.~Agullo, A.~Ashtekar et W.~Nelson, « The pre-inflationary dynamics of loop quantum cosmology: confronting quantum gravity with observations », \emph{Class. Quantum Grav.} \textbf{30}, 085014 (2013), arXiv:1302.0254.
+\bibitem{ashtekar2020} A.~Ashtekar, B.~Gupt, D.~Jeong et V.~Sreenath, « Alleviating the tension in the cosmic microwave background using Planck-scale physics », \emph{Phys. Rev. Lett.} \textbf{125}, 051302 (2020).
+\bibitem{martinbenito2023} M.~Martín-Benito \emph{et al.}, « Alleviation of anomalies from the non-oscillatory vacuum in loop quantum cosmology », arXiv:2305.09599 (2023).
+\bibitem{agullo2015} I.~Agullo, « Loop quantum cosmology, non-Gaussianity, and CMB power asymmetry », \emph{Phys. Rev. D} \textbf{92}, 064038 (2015), arXiv:1507.04703.
+\bibitem{camb} A.~Lewis, A.~Challinor et A.~Lasenby, « Efficient computation of CMB anisotropies in closed FRW models », \emph{Astrophys. J.} \textbf{538}, 473 (2000) (code CAMB).
+\end{thebibliography}
+
+\end{document}
